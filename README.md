@@ -6,3 +6,5 @@ Portafolio de arquitectura e interiorismo de Andrey Galarza (Machala, Ecuador).
 - `wrangler.jsonc` le indica a Cloudflare Workers que publique la carpeta `public/`.
 
 Cada cambio que se sube a la rama `main` se publica automáticamente en andreygalarza.com.
+
+Dominio: https://andreygalarza.com
