@@ -152,11 +152,6 @@ a{color:#1A1A1A}a:hover{color:#1F4FA0}
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 24px; line-height: 1.15">{{t.k28}}</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4A4A47">{{t.k29}}</p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 12px; padding-top: 20px; border-top: 1px solid #1A1A1A">
-<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.14em; color: {{accent}}">04</span>
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 24px; line-height: 1.15">{{t.k30}}</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4A4A47">{{t.k31}}</p>
-</div>
 </div>
 </div>
 </section>
@@ -235,16 +230,17 @@ a{color:#1A1A1A}a:hover{color:#1F4FA0}
 </div>
 <div style="display: flex; gap: 10px"><button type="button" onClick="{{prGoPrev}}" aria-label="{{t.prPrev}}" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #1B2E4B; background: transparent; color: #1B2E4B; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button><button type="button" onClick="{{prGoNext}}" aria-label="{{t.prNext}}" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #1B2E4B; background: transparent; color: #1B2E4B; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button></div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<div style="position: relative; height: 2px; background: #E3E0D9; border-radius: 2px; overflow: hidden"><div style="position: absolute; left: 0; top: 0; bottom: 0; width: {{prPct}}; background: #1F4FA0; transition: width .35s ease"></div></div>
-<div style="display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A8A85"><span>{{t.prFrom}}</span><span>{{t.prTo}}</span></div>
-</div>
 <div class="ag-track" ref="{{prRef}}" onScroll="{{prScroll}}" style="display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 8px; margin: -4px -2px -8px">
 <sc-for list="{{proc}}" as="p" hint-placeholder-count="4"><div style="flex: 0 0 min(72%, 280px); scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px">
+<div aria-hidden="true" style="position: relative; height: 30px">
+<span style="position: absolute; left: 8px; right: -16px; top: 14px; height: 2px; background: #DEDAD2; display: {{p.lineD}}"></span>
+<span style="position: absolute; left: 8px; right: -16px; top: 14px; height: 2px; background: {{accent}}; transform-origin: left center; transform: scaleX({{p.fill}}); transition: transform .45s linear {{p.lineDelay}}; display: {{p.lineD}}"></span>
+<span style="position: absolute; left: 0; top: 6px; width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: 2px solid {{p.nodeBorder}}; background: {{p.nodeBg}}; box-shadow: {{p.ring}}; transition: background .3s {{p.nodeDelay}}, border-color .3s {{p.nodeDelay}}, box-shadow .4s"></span>
+<span style="position: absolute; left: 28px; top: 7px; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; color: {{p.labelC}}; transition: color .3s {{p.nodeDelay}}; background: #F4F3F0; padding-right: 8px">{{p.label}}</span>
+</div>
 <div style="position: relative; width: 100%; aspect-ratio: 3 / 4; border-radius: 10px; overflow: hidden; background: #1A1A1A">
 <sc-if value="{{p.v}}" hint-placeholder-val="{{ true }}"><video src="{{p.u}}" poster="{{p.p}}" autoplay muted loop playsinline preload="metadata" aria-label="{{p.title}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></video></sc-if>
 <sc-if value="{{p.img}}" hint-placeholder-val="{{ false }}"><img src="{{p.u}}" alt="{{p.title}}" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></sc-if>
-<span style="position: absolute; left: 10px; top: 10px; padding: 4px 9px; border-radius: 999px; background: rgba(14,16,20,0.55); color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: 0.06em">{{p.n}}</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 4px; padding: 0 2px">
 <span style="font-family: 'Space Grotesk', sans-serif; font-size: 19px; color: #1A1A1A">{{p.title}}</span>
