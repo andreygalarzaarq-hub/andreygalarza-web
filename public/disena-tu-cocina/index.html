@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#F4F3F0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diseña tu cocina — Andrey Galarza</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F3F0; --card:#FFFFFF; --ink:#1A1A1A; --muted:#5C5C58; --line:#D6D3CC;
+  --navy:#1B2E4B; --gold:#E3C78F; --img:#EDEBE6;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.45}
+header{padding:22px 16px 6px;max-width:1000px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:700;letter-spacing:-0.02em;color:var(--navy)}
+.brand small{display:block;font-size:11px;color:var(--muted);letter-spacing:0.14em;text-transform:uppercase;font-weight:500;margin-top:2px}
+.badge{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;border:1px solid var(--navy);color:var(--navy);padding:5px 12px;border-radius:999px}
+main{max-width:1000px;margin:0 auto;padding:8px 16px 120px}
+.progress{height:3px;background:var(--line);border-radius:3px;overflow:hidden;margin:14px 0 8px}
+.progress span{display:block;height:100%;background:var(--navy);transition:width .35s}
+.stepinfo{font-size:11px;color:var(--muted);letter-spacing:0.14em;text-transform:uppercase}
+h1{font-weight:700;font-size:40px;letter-spacing:-0.02em;margin:6px 0 4px;color:var(--navy)}
+.lead{color:var(--muted);margin:0 0 12px;max-width:640px}
+.q{margin:30px 0 10px}
+.q h2{font-size:18px;font-weight:500;margin:0 0 2px}
+.q p{margin:0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:12px}
+.opt{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit;overflow:hidden;transition:border-color .2s,transform .15s,box-shadow .2s;position:relative}
+.opt:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(27,46,75,.08)}
+.opt.on{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy)}
+.opt.on::after{content:"✓";position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px;display:grid;place-items:center}
+.img{aspect-ratio:4/3;background:var(--img);display:grid;place-items:center}
+.img svg{width:92%;height:92%}
+.lbl{padding:11px 13px 13px;font-size:15px;font-weight:500}
+.lbl small{display:block;color:var(--muted);font-weight:400;font-size:12.5px;margin-top:2px}
+textarea,input{width:100%;font:inherit;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+textarea:focus,input:focus{outline:none;border-color:var(--navy)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+.fields label{font-size:13px;color:var(--muted);display:block}
+.fields label input{margin-top:4px}
+nav.bar{position:fixed;bottom:0;left:0;right:0;background:rgba(244,243,240,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+nav.bar div{max-width:1000px;margin:0 auto;padding:12px 16px;display:flex;justify-content:space-between;gap:10px}
+.btn{font:inherit;font-weight:500;border-radius:999px;min-height:44px;padding:0 24px;border:1px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer}
+.btn.pri{background:var(--navy);color:#fff}
+.btn:disabled{opacity:.3;cursor:default}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin-top:12px}
+.sum .row{display:grid;grid-template-columns:1fr 1.3fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.sum .row:last-child{border-bottom:0}
+.sum .row b{font-weight:400;color:var(--muted)}
+.sec{font-size:20px;font-weight:700;color:var(--navy);margin:24px 0 0;letter-spacing:-0.02em}
+.std{font-size:13px;color:var(--ink);background:#fff;border-left:3px solid var(--gold);padding:12px 14px;border-radius:6px;margin-top:18px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+@media (max-width:520px){h1{font-size:32px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.lbl{font-size:14px}.sum .row{grid-template-columns:1fr}}
+@media print{nav.bar,header .badge,.actions{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+  <a href="/" style="text-decoration:none"><div class="brand">Andrey Galarza<small>Arquitectura e interiorismo</small></div></a>
+</header>
+<main>
+  <div class="progress"><span id="prog"></span></div>
+  <div class="stepinfo" id="stepinfo"></div>
+  <div id="screen"></div>
+</main>
+<nav class="bar"><div>
+  <button class="btn" id="back">Atrás</button>
+  <button class="btn pri" id="next">Siguiente</button>
+</div></nav>
+
+<script>
+/* ================= ILUSTRACIONES =================
+   Colores de andreygalarza.com: marino #1B2E4B, dorado #E3C78F.
+   El elemento que cambia en cada opción va en dorado. */
+const N='#1B2E4B',G='#E3C78F',GL='#F3E6C8',WL='#C9C5BC',F='#F4F3F0',W='#FFFFFF',D='#5C5C58',BL='#A9BCD9',BLL='#DCE5F2',DK='#3A3A37',GLOW='#FBEFD3';
+const sv=x=>`<svg viewBox="0 0 160 120" fill="none" stroke="${N}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">${x}</svg>`;
+const R=(x,y,w,h,f=W,a='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${a}/>`;
+const C=(x,y,r,f=W,a='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${a}/>`;
+const E=(x,y,rx,ry,f=W,a='')=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" ${a}/>`;
+const L=(x1,y1,x2,y2,a='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${a}/>`;
+const P=(d,f='none',a='')=>`<path d="${d}" fill="${f}" ${a}/>`;
+const T=(x,y,s,sz=8.5)=>`<text x="${x}" y="${y}" fill="${D}" stroke="none" font-size="${sz}" text-anchor="middle" font-family="Space Grotesk, sans-serif">${s}</text>`;
+const dash='stroke-dasharray="3 3"', thin='stroke-width="1"', gS=`stroke="${G}" stroke-width="2.2"`;
+const arrR=(x1,y,x2)=>L(x1,y,x2,y,gS)+P(`M${x2-5} ${y-4} L${x2} ${y} L${x2-5} ${y+4}`,'none',gS);
+const arrD=(x,y1,y2)=>L(x,y1,x,y2,gS)+P(`M${x-4} ${y2-5} L${x} ${y2} L${x+4} ${y2-5}`,'none',gS);
+const floor=(y=106)=>L(8,y,152,y,`stroke="${WL}" stroke-width="2"`);
+const no=()=>C(80,56,26,'none',`stroke="${WL}" stroke-width="3"`)+L(62,74,98,38,`stroke="${WL}" stroke-width="3"`);
+// planta
+const room=()=>R(14,10,132,100,F,`stroke="${WL}" stroke-width="5"`);
+const stv=(x,y,f=W)=>R(x-10,y-7,20,14,f,'rx="1.5"')+C(x-4.5,y-3,2.6)+C(x+4.5,y-3,2.6)+C(x-4.5,y+3,2.6)+C(x+4.5,y+3,2.6);
+const snk=(x,y,f=W)=>R(x-10,y-6,20,12,f,'rx="3"')+C(x,y,1.3,N,'stroke="none"');
+const snkV=(x,y,f=W)=>R(x-6,y-10,12,20,f,'rx="3"')+C(x,y,1.3,N,'stroke="none"');
+// detalle técnico del canto: mueble pequeño + llamada circular ampliada
+const cantoDet=fal=>{const id=fal?'clipF':'clipD', h=fal?22:8;
+  const sec=fal
+    ? R(56,48,82,8,G)+R(130,48,8,22,G)+R(108,56,6,60,W)+R(120,72,6,50,W)
+    : R(56,48,82,8,G)+R(116,56,6,60,W)+R(128,59,6,50,W);
+  return floor()+R(12,66,44,40,W)+L(34,66,34,106)+R(8,60,52,fal?11:6,G)
+   +C(58,62,7,'none','stroke-width="1.6"')+L(63,57,74,46,'stroke-width="1.2"')
+   +`<clipPath id="${id}"><circle cx="108" cy="60" r="42"/></clipPath>`+C(108,60,42,W)
+   +`<g clip-path="url(#${id})">${sec}</g>`+C(108,60,42,'none','stroke-width="2"')
+   +L(144,48,144,48+h,'stroke-width="1"')+L(141,48,147,48,thin)+L(141,48+h,147,48+h,thin)
+   +T(34,30,fal?'faldón':'espesor',10)+T(34,43,fal?'de 5 cm':'≈ 1,2 cm',10);
+};
+// alzado
+const drawerFront=(x,y,w,h,f=W)=>R(x,y,w,h,f)+R(x+w/2-10,y+5,20,2.5,N,'stroke="none"');
+const upperRow=(f1=W,f2=W,f3=W)=>R(14,12,44,38,f1)+R(58,12,44,38,f2)+R(102,12,44,38,f3);
+const counterRow=()=>R(10,74,140,5,GL)+R(14,79,132,27,W)+L(58,79,58,106)+L(102,79,102,106);
+const jar=(x,y,f=W)=>R(x,y,8,10,f,'rx="1.5"')+R(x+1,y-2,6,2.5,G,thin);
+const mug=(x,y,f=W)=>R(x,y,11,12,f,'rx="2"')+P(`M${x+11} ${y+3} q5 0 5 3.5 q0 3.5 -5 3.5`);
+const stool=x=>R(x-8,66,16,4,G)+L(x-5,70,x-8,106)+L(x+5,70,x+8,106)+L(x-6,90,x+6,90);
+const bulb=(f)=>C(80,52,34,f,'stroke="none"')+P('M70 56 Q64 48 66 40 Q70 28 80 28 Q90 28 94 40 Q96 48 90 56 L88 66 L72 66 Z',W)+R(72,66,16,10,F)+L(72,70,88,70)+L(76,58,78,48)+L(84,58,82,48);
+const drawerTop=(f=GL)=>R(14,10,132,100,F)+R(20,16,120,88,f);
+const sinkTop=b=>R(10,22,140,76,GL)+b;
+const wallUp=(mid)=>R(14,12,40,36,W)+R(106,12,40,36,W)+mid+R(10,80,140,5,GL)+R(14,85,132,21,W);
+
+const IL={
+ // ---------- DISTRIBUCIÓN (planta) ----------
+ 'forma:Lineal':room()+R(17,13,126,18,GL)+snk(60,22)+stv(100,22),
+ 'forma:En L':room()+R(17,13,126,18,GL)+R(17,31,18,58,GL)+stv(84,22)+snkV(26,62),
+ 'forma:En U':room()+R(17,13,126,18,GL)+R(17,31,18,58,GL)+R(125,31,18,58,GL)+stv(80,22)+snkV(26,62),
+ 'forma:Paralela':room()+R(17,13,126,18,GL)+R(17,89,126,18,GL)+snk(60,22)+stv(100,22)+T(80,101,'almacenamiento',7.5),
+ 'extra:Isla':room()+R(17,13,126,18,W)+snk(60,22)+stv(100,22)+R(46,56,68,26,G),
+ 'extra:Península':room()+R(17,13,126,18,W)+snk(56,22)+stv(92,22)+R(125,31,18,56,G),
+ 'extra:Ninguno':room()+R(17,13,126,18,W)+snk(60,22)+stv(100,22)+T(80,68,'Solo mesón de pared'),
+ 'cocinaUbic:En la isla o península':room()+R(17,13,126,18,W)+snk(60,22)+R(40,52,80,30,W)+stv(80,67,G)+T(80,100,'Cocina en la isla'),
+ 'cocinaUbic:En el mesón de pared':room()+R(17,13,126,18,W)+snk(60,22)+stv(104,22,G)+R(40,52,80,30,W)+T(80,100,'Cocina en la pared'),
+ 'fregUbic:En la isla o península':room()+R(17,13,126,18,W)+stv(104,22)+R(40,52,80,30,W)+snk(80,67,G)+T(80,100,'Fregadero en la isla'),
+ 'fregUbic:En el mesón de pared':room()+R(17,13,126,18,W)+snk(60,22,G)+stv(104,22)+R(40,52,80,30,W)+T(80,100,'Fregadero en la pared'),
+ 'islaUso:Solo trabajo':floor()+R(28,54,104,52,W)+L(28,72,132,72)+L(28,89,132,89)+L(80,54,80,106)+R(24,49,112,5,G),
+ 'islaUso:Desayunador con bancos':floor()+R(18,54,80,52,W)+L(18,72,98,72)+L(18,89,98,89)+R(14,49,134,5,G)+stool(116)+stool(138),
+
+ // ---------- MESÓN ----------
+ 'canto:Delgado':cantoDet(false),
+ 'canto:Con faldón de 5 cm':cantoDet(true),
+
+ // ---------- PUERTAS ----------
+ 'puerta:Lisa':R(36,14,42,90,W)+R(82,14,42,90,W)+floor(),
+ 'puerta:Shaker (con marco)':R(36,14,42,90,W)+R(43,21,28,76,G)+R(82,14,42,90,W)+R(89,21,28,76,G)+floor(),
+ 'apertura:Con tirador':R(28,16,104,28,W)+R(28,44,104,30,W)+R(28,74,104,30,W)+R(64,26,32,4,G)+R(64,55,32,4,G)+R(64,85,32,4,G)+floor(),
+ 'apertura:Perfil gola':R(28,12,104,6,DK)+R(28,18,104,24,W)+R(28,42,104,6,DK)+R(28,48,104,24,W)+R(28,72,104,6,DK)+R(28,78,104,26,W)+L(132,12,138,12,gS)+L(132,42,138,42,gS)+L(132,72,138,72,gS)+T(80,116,'Ranura de aluminio, sin tirador',8)+floor(106),
+
+ // ---------- ORGANIZADORES (vista desde arriba del cajón) ----------
+ 'org:Cucharero':drawerTop()+L(44,16,44,104)+L(68,16,68,104)+L(92,16,92,104)+L(116,16,116,104)
+   +L(32,44,32,96,'stroke-width="2"')+L(28,24,28,38)+L(32,24,32,38)+L(36,24,36,38)+P('M28 38 Q32 46 36 38')
+   +E(56,32,5,8)+L(56,40,56,96,'stroke-width="2"')
+   +P('M78 24 L83 24 L83 66 L78 66 Z',W)+R(77,66,7,30,N)
+   +E(104,32,5,8)+L(104,40,104,96,'stroke-width="2"')
+   +L(128,44,128,96,'stroke-width="2"')+L(124,24,124,38)+L(128,24,128,38)+L(132,24,132,38)+P('M124 38 Q128 46 132 38'),
+ 'org:Porta cuchillos':drawerTop(F)+R(22,20,116,80,GL)+[28,41,54,67,80].map(y=>R(28,y,24,7,N)+P(`M52 ${y} L118 ${y} Q128 ${y+3.5} 118 ${y+7} L52 ${y+7} Z`,W)).join(''),
+ 'org:Condimentero de cajón':drawerTop()+[26,52,78].map(y=>[28,58,88,118].map(x=>R(x-4,y,22,16,W,'rx="3"')+R(x+18,y+3,5,10,G,thin)).join('')+L(20,y+20,140,y+20,`stroke="${WL}"`)).join(''),
+ 'org:Ollas con separador de tapas':drawerTop(F)+C(46,40,20,W)+C(46,40,15)+L(22,40,26,40,'stroke-width="3"')+C(46,82,18,W)+C(46,82,13)+L(24,82,28,82,'stroke-width="3"')+R(80,20,54,80,GL)+[88,98,108,118,128].map(x=>L(x,26,x,94,`stroke="${N}" stroke-width="3.5"`)).join('')+T(107,112,'tapas',8),
+ 'org:Porta platos con clavijas':drawerTop(GL)+[[50,60,28],[110,60,24]].map(([x,y,r])=>C(x,y,r,W)+C(x,y,r-6)+C(x,y,r-11)+C(x-r-4,y,2.2,N)+C(x+r+4,y,2.2,N)+C(x,y-r-4,2.2,N)+C(x,y+r+4,2.2,N)).join(''),
+ 'org:Cajón interior oculto':floor()+R(28,10,104,96,W)+R(32,14,96,22,W)+R(32,40,96,62,W)+R(70,48,20,2.5,N,'stroke="none"')+R(40,56,80,20,G,dash)+T(80,70,'cajón oculto',8),
+ 'org:Porta rollos':drawerTop()+[22,50,78].map(y=>R(34,y,88,16,W,'rx="8"')+E(42,y+8,4,8,F)+L(30,y+21,128,y+21,gS)).join(''),
+ 'org:Botellero de cajón':drawerTop()+[22,42,62,82].map(y=>R(26,y,64,15,W,'rx="6"')+R(90,y+4.5,22,6,W,'rx="2"')+R(112,y+3.5,7,8,G,thin)).join(''),
+ 'org:Organizador de limpieza':floor()+R(34,14,92,92,F)+P('M34 14 L22 20 L22 100 L34 106Z',W)+P('M80 14 L80 44 Q80 56 92 56 L126 56','none','stroke-width="3"')+R(42,74,46,30,G)+P('M50 74 L50 58 L58 54 L60 60 L56 62 L56 74','none')+R(64,62,10,12,W)+R(96,92,22,12,GL),
+ 'org:Cajón de zócalo':R(26,12,108,74,W)+L(80,12,80,86)+R(72,46,3,14,N,'stroke="none"')+R(85,46,3,14,N,'stroke="none"')+R(26,86,108,8,F,`stroke="${WL}"`)+R(32,94,96,12,G)+L(8,106,152,106,`stroke="${WL}" stroke-width="2"`)+arrD(150,80,104),
+
+ // ---------- MUEBLES BAJOS ----------
+ 'esquina:Esquinero mágico':room()+R(17,13,126,26,W)+R(17,39,26,68,W)+R(20,16,30,18,GL,dash)+R(52,46,34,24,G)+R(52,74,34,24,G)+arrR(44,40,52),
+ 'esquina:Bandejas Le Mans':room()+R(17,13,126,26,W)+R(17,39,26,68,W)+P('M36 44 q20 -8 40 0 q10 8 0 16 q-20 8 -40 0 q-8 -8 0 -16Z',G)+P('M36 70 q20 -8 40 0 q10 8 0 16 q-20 8 -40 0 q-8 -8 0 -16Z',G),
+ 'esquina:Carrusel giratorio':room()+R(17,13,126,26,W)+R(17,39,26,68,W)+P('M44 40 L72 40 A28 28 0 1 1 44 12 Z',G)+C(44,40,2,N),
+ 'esquina:Cajones de esquina':room()+R(17,13,126,26,W)+R(17,39,26,68,W)+P('M17 13 L72 13 L72 39 L43 68 L17 68 Z',G)+L(46,48,58,36,'stroke-width="3"'),
+ 'esquina:Repisa fija':room()+R(17,13,126,26,W)+R(17,39,26,68,W)+P('M20 16 L68 16 L68 36 L40 36 L40 64 L20 64 Z',F,dash)+T(80,90,'Esquina sin accesorio'),
+ 'bajoFreg:Puertas normales':floor()+R(10,32,140,6,GL)+R(42,26,4,6,N)+P('M44 26 L44 14 Q44 8 52 8 Q58 8 58 16','none','stroke-width="3"')+R(30,38,100,68,W)+L(80,38,80,106)+R(74,48,3,14,N,'stroke="none"')+R(83,48,3,14,N,'stroke="none"'),
+ 'bajoFreg:Cajón en U':R(14,10,132,100,F)+P('M20 16 L62 16 L62 52 A18 18 0 0 0 98 52 L98 16 L140 16 L140 104 L20 104 Z',G)+C(80,46,8,W,'stroke-width="2"')+T(80,92,'↑ desagüe',10),
+ 'basura:Extraíble junto al fregadero':floor()+R(10,30,140,5,GL)+R(28,26,4,4,N)+R(14,35,62,71,W)+L(45,35,45,106)+R(78,35,66,71,F)+L(82,58,140,58,'stroke-width="2"')+R(84,54,26,5,W,'rx="1.5"')+R(112,54,26,5,W,'rx="1.5"')+P('M86 59 L108 59 L106 92 L88 92 Z',G)+P('M114 59 L136 59 L134 92 L116 92 Z',G)+P('M144 35 L154 40 L154 102 L144 106 Z',W),
+ 'basura:Con separación de reciclaje':floor()+R(30,30,30,26,G)+R(64,30,30,26,BL)+R(98,30,30,26,WL)+R(28,56,104,50,W)+R(68,64,24,3,N,'stroke="none"')+T(45,46,'org.',7)+T(79,46,'plást.',7)+T(113,46,'papel',7),
+ 'basura:Fuera del mueble':floor()+R(14,30,84,76,W)+L(56,30,56,106)+P('M110 54 L140 54 L136 106 L114 106 Z',G)+R(108,48,34,6,W,'rx="2"')+L(118,106,124,100),
+ 'angosto:Condimentero extraíble':floor()+R(10,38,140,5,GL)+R(104,35,32,3,N)+R(70,43,76,63,W)+L(70,74,146,74)+R(14,38,8,68,G)+R(22,54,46,10,W)+[26,34,42,50,58].map(x=>jar(x,44,x%16?W:G)).join('')+R(22,90,46,10,W)+R(26,72,14,18,W,'rx="3"')+jar(44,80)+jar(56,80,G)+L(68,48,68,104)+T(46,116,'vista lateral',8),
+ 'angosto:Ninguno':no(),
+
+ // ---------- DESPENSA ----------
+ 'despensa:Despensero extraíble':floor()+R(24,8,40,98,F,dash)+R(80,8,52,98,'none')+L(80,30,132,30)+L(80,54,132,54)+L(80,78,132,78)+[18,42,66,90].map(y=>jar(86,y,G)+jar(100,y)+jar(114,y,G)).join('')+arrR(44,58,76),
+ 'despensa:Repisas normales':floor()+R(56,8,64,98,F)+P('M56 8 L38 16 L38 98 L56 106Z',W)+L(56,32,120,32)+L(56,56,120,56)+L(56,80,120,80)+[20,44,68,92].map(y=>jar(64,y)+jar(80,y,G)+jar(96,y)).join(''),
+ 'despensa:Bandejas extraíbles por dentro':floor()+R(56,8,60,98,F)+P('M116 8 L132 14 L132 100 L116 106Z',W)+R(62,30,48,8,W)+jar(68,18)+jar(82,18)+jar(96,18)+R(62,92,48,8,W)+jar(70,80)+jar(88,80)+R(44,60,68,16,G)+jar(52,46)+jar(66,46)+R(82,40,12,20,W,'rx="3"')+jar(98,46)+L(40,68,30,68,gS)+P('M35 64 L30 68 L35 72','none',gS),
+ 'despensa:Sin despensa':no(),
+ 'luzDesp:Sí, al abrir':floor()+R(48,8,64,98,GLOW)+P('M48 8 L30 16 L30 98 L48 106Z',W)+R(52,12,56,4,G,'stroke="none"')+P('M58 18 L50 40 M80 18 L80 42 M102 18 L110 40','none',gS)+L(48,52,112,52)+L(48,80,112,80),
+ 'luzDesp:No':floor()+R(48,8,64,98,'#D6D3CC')+P('M48 8 L30 16 L30 98 L48 106Z',W)+L(48,52,112,52)+L(48,80,112,80),
+
+ // ---------- MUEBLES ALTOS ----------
+ 'modulos:Vitrina con vidrio':wallUp(R(58,12,44,36,BLL)+L(58,30,102,30)+mug(64,16)+mug(82,16)+mug(64,34)+mug(82,34)+R(58,12,44,36,'none','stroke-width="2.5"')),
+ 'modulos:Repisas abiertas':wallUp(R(58,22,44,3,G)+R(58,44,44,3,G)+mug(62,10)+mug(80,10)+E(76,38,12,4)+C(92,38,4,W)),
+ 'modulos:Ninguno':wallUp(R(58,12,44,36,W)),
+ 'campana:Oculta en mueble alto':upperRow()+R(62,50,36,4,G)+R(10,84,140,5,GL)+R(14,89,132,17,W)+R(66,82,28,2,N,'stroke="none"')+T(80,70,'campana integrada',8),
+ 'campana:A la vista en la pared':R(14,12,40,40,W)+R(106,12,40,40,W)+P('M70 4 L90 4 L90 34 L110 52 L50 52 L70 34 Z',G)+R(10,84,140,5,GL)+R(14,89,132,17,W)+R(66,82,28,2,N,'stroke="none"'),
+ 'campana:Campana de isla':L(8,4,152,4,`stroke="${WL}" stroke-width="2"`)+R(72,4,16,26,W)+P('M72 30 L88 30 L108 48 L52 48 Z',G)+floor()+R(30,76,100,30,W)+R(26,72,108,4,GL)+R(66,70,28,2,N,'stroke="none"'),
+
+ // ---------- FREGADERO ----------
+ 'pozas:Una poza':sinkTop(R(48,36,64,48,BLL,'rx="7"')+C(80,60,3,W)+L(80,24,80,34,'stroke-width="3"')),
+ 'pozas:Doble poza':sinkTop(R(30,36,48,48,BLL,'rx="7"')+R(82,36,48,48,BLL,'rx="7"')+C(54,60,3,W)+C(106,60,3,W)+L(80,24,80,34,'stroke-width="3"')),
+ 'pozas:Con escurridor integrado':sinkTop(R(26,36,52,48,BLL,'rx="7"')+C(52,60,3,W)+R(82,36,52,48,W,'rx="4"')+[90,98,106,114,122].map(x=>L(x,42,x,78,thin)).join('')+L(52,24,52,34,'stroke-width="3"')),
+ 'montaje:Sobre el mesón':R(8,50,52,10,GL)+R(100,50,52,10,GL)+P('M50 46 L64 46 L64 88 Q64 94 70 94 L90 94 Q96 94 96 88 L96 46 L110 46',BLL,'stroke-width="2"')+L(50,46,64,46,`stroke="${G}" stroke-width="4"`)+L(96,46,110,46,`stroke="${G}" stroke-width="4"`)+T(80,30,'El borde se apoya encima',9),
+ 'montaje:Bajo el mesón':R(8,50,58,10,GL)+R(94,50,58,10,GL)+P('M56 60 L64 60 L64 92 Q64 98 70 98 L90 98 Q96 98 96 92 L96 60 L104 60',BLL,'stroke-width="2"')+L(56,61,66,61,`stroke="${G}" stroke-width="4"`)+L(94,61,104,61,`stroke="${G}" stroke-width="4"`)+T(80,30,'Queda por debajo, al ras',9),
+ 'grifo:Monomando normal':R(10,96,140,8,GL)+R(70,90,10,6,W)+P('M75 90 L75 52 Q75 34 94 34 Q110 34 110 50 L110 58','none',`stroke="${N}" stroke-width="5"`)+L(75,62,60,54,`stroke="${G}" stroke-width="4"`),
+ 'grifo:Con ducha extraíble':R(10,96,140,8,GL)+R(70,90,10,6,W)+P('M75 90 L75 52 Q75 34 94 34 Q106 34 108 44','none',`stroke="${N}" stroke-width="5"`)+P('M108 44 Q112 60 116 70','none',`stroke="${D}" ${dash}`)+R(110,68,12,14,G,'rx="3"')+L(75,62,60,54,`stroke="${N}" stroke-width="4"`)+[114,118].map(x=>L(x,86,x,92,thin)).join(''),
+ 'salpicadero:Porcelanato':R(14,10,132,30,W)+L(58,10,58,40)+L(102,10,102,40)+[10,57,104].map(x=>R(x,40,46,22,F)+R(x,62,46,22,F)).join('')+R(10,84,140,6,GL)+R(14,90,132,16,W),
+ 'salpicadero:Mismo material del mesón':R(14,10,132,30,W)+L(58,10,58,40)+L(102,10,102,40)+R(10,40,140,44,GL)+P('M20 50 Q50 62 80 54 T140 66','none',`stroke="${G}" stroke-width="1.2"`)+P('M30 76 Q60 66 100 74','none',`stroke="${G}" stroke-width="1.2"`)+R(10,84,140,6,GL)+R(14,90,132,16,W),
+
+ // ---------- ELECTRODOMÉSTICOS ----------
+ 'cocinaPie:Sí':floor()+R(10,52,40,54,W)+R(110,52,40,54,W)+R(10,48,40,4,GL)+R(110,48,40,4,GL)+R(52,40,56,66,G)+R(52,40,56,10,W)+[60,72,84,96].map(x=>C(x+2,45,2.2,N)).join('')+R(58,58,44,30,W)+L(62,54,98,54,'stroke-width="2.5"'),
+ 'cocinaPie:No, va encimera':floor()+R(10,52,140,54,W)+R(10,48,140,4,GL)+R(56,45,48,3,N)+R(56,58,48,40,G)+R(62,66,36,24,W)+L(62,62,98,62,'stroke-width="2.5"')+L(52,52,52,106)+L(108,52,108,106),
+ 'energia:Gas':R(20,18,120,84,'#E3E0D9')+[[50,42],[110,42],[50,80],[110,80]].map(([x,y])=>C(x,y,11,'none',`stroke="${G}" stroke-width="3"`)+C(x,y,5,DK)+L(x-16,y,x+16,y,'stroke-width="2"')+L(x,y-16,x,y+16,'stroke-width="2"')).join(''),
+ 'energia:Inducción':R(20,18,120,84,'#1A1A1A','rx="3"')+[[50,46,15],[110,46,12],[50,80,10],[110,80,14]].map(([x,y,r])=>C(x,y,r,'none',`stroke="${G}" stroke-width="1.6"`)).join('')+[70,80,90].map(x=>C(x,96,1.8,G,'stroke="none"')).join(''),
+ 'horno:Bajo la encimera':floor()+R(10,52,140,54,W)+R(10,48,140,4,GL)+R(56,45,48,3,N)+R(56,58,48,40,G)+R(62,66,36,24,W)+L(52,52,52,106)+L(108,52,108,106),
+ 'horno:En columna, a la altura de la vista':floor()+R(10,58,44,48,W)+R(10,54,44,4,GL)+R(56,6,48,100,W)+R(60,26,40,30,G)+R(65,32,30,18,W)+R(60,62,40,40,W)+R(106,58,44,48,W)+R(106,54,44,4,GL),
+ 'micro:A la vista sobre el mesón':floor()+R(10,72,140,4,GL)+R(14,76,132,30,W)+L(58,76,58,106)+L(102,76,102,106)+R(52,42,56,30,G)+R(57,47,34,20,W)+[98,98].map((x,i)=>C(x,52+i*10,2,N)).join(''),
+ 'micro:Bajo la isla':floor()+R(20,48,120,58,W)+R(16,44,128,4,GL)+L(80,48,80,106)+R(26,58,48,28,G)+R(30,62,30,20,W)+C(68,66,1.8,N),
+ 'micro:Empotrado en columna':floor()+R(10,58,44,48,W)+R(10,54,44,4,GL)+R(56,6,48,100,W)+R(60,24,40,22,G)+R(64,28,24,14,W)+R(60,52,40,50,W)+R(106,58,44,48,W)+R(106,54,44,4,GL),
+
+ // ---------- ILUMINACIÓN ----------
+ 'luzInt:Al abrir cajones':floor()+R(30,46,100,60,W)+L(30,76,130,76)+P('M30 46 L18 26 L118 26 L130 46 Z',GLOW)+L(22,30,114,30,gS)+R(18,22,100,6,W)+R(58,24,24,2,N,'stroke="none"'),
+ 'luzInt:Solo en vitrinas':R(14,12,44,40,W)+R(102,12,44,40,W)+R(58,12,44,40,GLOW)+L(60,14,100,14,gS)+L(58,32,102,32)+mug(64,18)+mug(82,18)+mug(70,36)+R(58,12,44,40,'none','stroke-width="2.5"')+R(10,82,140,5,GL)+R(14,87,132,19,W),
+ 'luzInt:No':R(14,12,44,40,W)+R(58,12,44,40,W)+R(102,12,44,40,W)+R(10,82,140,5,GL)+R(14,87,132,19,W),
+ 'lamparas:Colgantes (2 o 3)':L(8,4,152,4,`stroke="${WL}" stroke-width="2"`)+[50,80,110].map(x=>L(x,4,x,34)+P(`M${x-9} 44 Q${x-9} 34 ${x} 34 Q${x+9} 34 ${x+9} 44 Z`,G)).join('')+floor()+R(28,76,104,30,W)+R(24,72,112,4,GL),
+ 'lamparas:Una lámpara lineal':L(8,4,152,4,`stroke="${WL}" stroke-width="2"`)+L(44,4,44,36)+L(116,4,116,36)+R(36,36,88,7,G,'rx="3"')+floor()+R(28,76,104,30,W)+R(24,72,112,4,GL),
+ 'lamparas:Ninguna':L(8,4,152,4,`stroke="${WL}" stroke-width="2"`)+floor()+R(28,76,104,30,W)+R(24,72,112,4,GL),
+ 'tono:Cálida':bulb('#F6DFAE')+T(80,102,'3000 K',11),
+ 'tono:Neutra':bulb('#E6ECF4')+T(80,102,'4000 K',11),
+
+ // ---------- DETALLES ESPECIALES ----------
+ 'detalles:Coffee station':floor()+R(26,8,108,98,W)+R(36,34,88,44,GL)+R(44,44,26,34,DK)+R(50,62,14,10,W)+mug(82,64)+mug(100,64)+R(82,40,34,3,N,'stroke="none"')+mug(84,26)+mug(102,26),
+ 'detalles:Repisa para tazas':R(20,34,120,4,G)+R(20,74,120,4,G)+[28,52,76,100,120].map(x=>mug(x,20)).join('')+[34,62,90,118].map(x=>L(x+5,78,x+5,84)+mug(x,84)).join(''),
+ 'detalles:Garaje de electrodomésticos':R(10,90,140,5,GL)+R(14,95,132,11,W)+R(34,30,92,60,F)+R(34,22,92,20,G)+P('M60 88 L60 62 L56 52 L76 52 L72 62 L72 88 Z',W)+R(86,70,28,18,W,'rx="3"')+R(90,74,14,8,DK),
+ 'detalles:Rincón de bar o vinos':R(20,12,72,92,W)+P('M20 12 L92 84 M56 12 L92 48 M20 48 L76 104 M20 84 L40 104 M92 12 L20 84 M56 12 L20 48 M92 48 L36 104 M92 84 L72 104','none',thin)+[[56,30],[38,48],[74,48],[56,66],[38,84],[74,84]].map(([x,y])=>C(x,y,5,G)).join('')+[106,122,138].map(x=>P(`M${x-6} 22 Q${x-6} 36 ${x} 36 Q${x+6} 36 ${x+6} 22 Z`,W)+L(x,36,x,48)+L(x-5,48,x+5,48)).join(''),
+ 'detalles:Estación de desayuno':R(10,80,140,5,GL)+R(14,85,132,21,W)+R(22,56,34,24,G,'rx="4"')+L(30,56,30,52,'stroke-width="2"')+L(44,56,44,52,'stroke-width="2"')+P('M66 66 Q66 80 82 80 Q98 80 98 66 Z',W)+C(76,62,4,G)+C(86,61,4,'#E9A77A')+P('M110 80 L110 44 L130 44 L130 80 Z',W)+R(110,36,20,8,GL),
+ 'detalles:Hierbas frescas':R(30,8,100,66,BLL)+L(80,8,80,74)+L(30,41,130,41)+R(24,74,112,6,W)+[46,80,114].map(x=>P(`M${x-9} 74 L${x-7} 62 L${x+7} 62 L${x+9} 74 Z`,G)+P(`M${x} 62 Q${x-10} 48 ${x-4} 40 M${x} 62 Q${x+10} 50 ${x+4} 42 M${x} 62 L${x} 44`,'none','stroke="#4C7A4A" stroke-width="2"')).join('')+R(10,90,140,4,GL)+R(14,94,132,12,W),
+ 'detalles:Rincón de mascotas':R(20,14,120,70,W)+L(80,14,80,84)+R(20,84,120,6,F,`stroke="${WL}"`)+R(30,90,100,14,G)+E(58,92,12,4,W)+E(102,92,12,4,W)+L(8,106,152,106,`stroke="${WL}" stroke-width="2"`),
+ 'detalles:Estación de carga':drawerTop(GL)+[30,58,86].map(x=>R(x,26,20,38,DK,'rx="4"')+R(x+3,30,14,28,'#4E5D73','stroke="none"')).join('')+R(114,26,18,30,W,'rx="3"')+C(120,36,1.5,N)+C(126,36,1.5,N)+C(120,46,1.5,N)+C(126,46,1.5,N)+P('M40 64 Q44 84 70 86 L114 86 L120 56','none',`stroke="${D}"`)
+};
+const top3=(x,y,w,d,f=GL)=>P(`M${x} ${y} L${x+d} ${y-d*0.7} L${x+w+d} ${y-d*0.7} L${x+w} ${y} Z`,f);
+const glass=(x,y)=>P(`M${x} ${y} L${x+7} ${y} L${x+6} ${y+12} L${x+1} ${y+12} Z`,BLL);
+const wineG=(x,y)=>P(`M${x-5} ${y} Q${x-5} ${y+9} ${x} ${y+9} Q${x+5} ${y+9} ${x+5} ${y} Z`,W)+L(x,y+9,x,y+15)+L(x-4,y+15,x+4,y+15);
+const rattan=(x0,y0,x1,y1)=>{let s='';for(let y=y0;y<=y1;y+=4)for(let x=x0;x<=x1;x+=4)s+=C(x,y,1.2,'none',`stroke="${G}" stroke-width="0.8"`);return s;};
+const upLight=on=>(on?P('M14 47 L146 47 L152 80 L8 80 Z',GLOW,'stroke="none"'):'')+R(14,10,132,36,W)+L(58,10,58,46)+L(102,10,102,46)+(on?L(18,48,142,48,`stroke="${G}" stroke-width="3"`):'')+R(10,80,140,5,GL)+R(14,85,132,21,W);
+Object.assign(IL,{
+ 'acc:Platera extraíble':floor()+R(10,40,140,5,GL)+R(70,45,76,61,W)+L(70,75,146,75)+R(22,58,48,48,F)+R(14,45,56,13,W)+R(36,50,14,2.5,N,'stroke="none"')
+   +R(14,58,8,48,W)+C(54,80,13,W)+C(54,80,9,'none')+C(60,82,12,W)+C(60,82,8,'none')+glass(26,90)+glass(35,90)+R(38,74,14,10,W,'rx="2"')+E(45,74,8,2,W)
+   +R(22,66,46,38,'none',`stroke="${G}" stroke-width="2.2"`)+L(22,86,68,86,`stroke="${G}" stroke-width="1.4"`)+T(46,116,'vista lateral',8),
+ 'acc:Cajones internos':floor()+R(10,40,140,5,GL)+R(70,45,76,61,W)+L(70,75,146,75)+R(22,45,48,61,F)
+   +R(14,42,8,64,W)+R(22,54,46,14,G)+L(22,58,68,58,thin)+R(22,82,46,14,G)+L(22,86,68,86,thin)+L(68,50,68,104,`stroke="${WL}"`)+T(46,116,'vista lateral',8),
+ 'acc:Bandeja extraíble para electrodomésticos':R(14,8,50,32,W)+L(39,8,39,40)+R(64,8,52,32,W)+R(116,8,32,98,W)+L(116,52,148,52)
+   +R(64,40,52,44,F)+R(10,84,106,5,GL)+R(14,89,102,17,W)+L(8,106,152,106,`stroke="${WL}" stroke-width="2"`)
+   +top3(52,80,58,12,G)+R(52,80,58,6,G)+R(58,54,22,26,DK,'rx="6"')+L(56,62,52,74,'stroke-width="2.5"')+R(86,66,14,14,DK,'rx="2"')+P('M86 66 L84 44 L102 44 L100 66 Z',BLL),
+ 'acc:Torre extraíble para escobas':floor()+R(96,8,50,98,W)+L(96,52,146,52)+R(70,8,26,98,F)
+   +R(20,8,8,98,W)+R(28,14,42,90,GL)+L(28,16,70,16,gS)+L(28,102,70,102,gS)
+   +L(44,20,44,80,'stroke-width="2.5"')+R(41,36,6,5,N)+P('M35 80 L53 80 L56 96 L32 96 Z',DK)
+   +P('M56 72 L67 72 L67 100 L54 100 Z',W)+L(61,72,61,56,'stroke-width="2.5"')+T(46,116,'vista lateral',8),
+ 'acc:Cajones ventilados para verduras':floor()+R(10,40,140,5,GL)+R(84,45,62,61,W)+L(84,66,146,66)+L(84,86,146,86)+R(40,45,44,61,F)
+   +P('M40 45 L18 52 L18 100 L40 106 Z',W)+rattan(23,58,35,94)
+   +R(44,60,40,10,W)+P('M48 58 Q60 50 74 56','none','stroke="#C9B44A" stroke-width="3"')+P('M50 60 Q62 53 76 58','none','stroke="#C9B44A" stroke-width="3"')
+   +R(44,82,40,10,W)+[50,58,66,74].map(x=>C(x,79,4,'#D9B98A')).join('')
+   +R(34,98,54,8,W)+[44,56,68,78].map(x=>C(x,93,5,'#E9C9A0')).join(''),
+ 'luzBajo:Sí':upLight(true),
+ 'luzBajo:No':upLight(false),
+ 'horno:En columna, a la altura de la vista':floor()+R(10,62,44,44,W)+R(10,58,44,4,GL)+R(106,62,44,44,W)+R(106,58,44,4,GL)
+   +R(56,4,48,102,W)+R(56,4,48,22,W)+R(58,30,44,30,G)+R(64,38,32,17,DK)+L(64,34,96,34,'stroke-width="2"')+R(56,64,48,20,W)+R(56,84,48,22,W)
+   +L(10,46,54,46,`stroke="${D}" ${dash}`)+L(106,46,150,46,`stroke="${D}" ${dash}`)+T(30,40,'altura de',7.5)+T(130,40,'la vista',7.5),
+ 'detalles:Coffee station':floor()+R(30,6,100,100,W)+L(80,6,80,30)+R(40,30,80,50,GLOW)+L(42,33,118,33,gS)+R(30,30,10,50,F)+R(120,30,10,50,F)
+   +R(46,48,30,32,DK,'rx="2"')+R(54,62,14,4,'#8A8A85')+R(57,70,8,10,W)+L(86,58,116,58)+mug(88,45)+mug(103,45)+R(90,66,10,14,W,'rx="2"')+R(104,66,10,14,W,'rx="2"')
+   +R(40,82,80,24,W)+L(40,94,120,94),
+ 'detalles:Rincón de bar o vinos':floor()+R(40,6,80,100,W)+R(44,10,72,48,BLL)+L(44,27,116,27)+L(44,43,116,43)
+   +[56,72,88,104].map(x=>wineG(x,11)).join('')+[56,72,88,104].map(x=>wineG(x,27)).join('')+R(44,10,72,48,'none','stroke-width="2.5"')
+   +R(44,62,72,40,W)+[70,82,94].map(y=>[52,66,80,94,108].map(x=>C(x,y,5,G)+C(x,y,1.8,N)).join('')).join(''),
+ 'detalles:Rincón de mascotas':floor()+R(10,40,140,5,GL)+R(14,45,132,61,W)+L(60,45,60,94)+L(14,94,146,94)
+   +P('M92 94 L92 72 Q92 60 104 60 L130 60 Q142 60 142 72 L142 94 Z',F)+E(117,90,20,5,G)
+   +C(117,76,4,G,'stroke="none"')+[[110,70],[114,67],[120,67],[124,70]].map(([x,y])=>C(x,y,1.8,G,'stroke="none"')).join('')
+   +R(18,96,46,10,G)+P('M24 96 L38 96 L36 90 L26 90 Z',W)+P('M44 96 L58 96 L56 90 L46 90 Z',W)
+});
+IL['acc:Especiero extraíble']=IL['angosto:Condimentero extraíble'];
+/* ===== Vista isométrica ===== */
+let IS={ox:55,oy:52,s:.5};
+const pt=(x,y,z)=>{const r=IS.m==='d'?[IS.ox+(0.94*x-0.5*y)*IS.s, IS.oy+(0.25*x+0.32*y-z)*IS.s]:IS.m==='o'?[IS.ox+(x-0.45*y)*IS.s, IS.oy+(0.4*y-z)*IS.s]:[IS.ox+(x-y)*0.866*IS.s, IS.oy+(x+y)*0.5*IS.s-z*IS.s];if(IS.rec)IS.rec.push(r);return r;};
+const iso=(ox,oy,s)=>{IS={ox,oy,s};return '';};
+const f1=v=>v.toFixed(1);
+const poly=(ps,f=W,a='')=>`<path d="M${ps.map(p=>pt(...p).map(f1).join(' ')).join(' L')} Z" fill="${f}" ${a}/>`;
+const seg=(a,b,at='')=>{const p=pt(...a),q=pt(...b);return `<line x1="${f1(p[0])}" y1="${f1(p[1])}" x2="${f1(q[0])}" y2="${f1(q[1])}" ${at}/>`;};
+const box=(x,y,z,w,d,h,ft=W,fl=W,fr=W,a='')=>poly([[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]],ft,a)+poly([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]],fl,a)+poly([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]],fr,a);
+const tray=(x,y,z,w,d,h,wall,fl,inside='')=>poly([[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z]],fl)+poly([[x,y,z],[x+w,y,z],[x+w,y,z+h],[x,y,z+h]],wall)+poly([[x,y,z],[x,y+d,z],[x,y+d,z+h],[x,y,z+h]],wall)+inside+poly([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]],wall)+poly([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]],wall);
+const dot=(x,y,z,r,f,a='')=>{const p=pt(x,y,z);return C(f1(p[0]),f1(p[1]),r,f,a);};
+const discX=(x,yc,zc,r,f=W)=>poly(Array.from({length:18},(_,i)=>[x,yc+r*Math.cos(i*Math.PI/9),zc+r*Math.sin(i*Math.PI/9)]),f);
+const discZ=(xc,yc,z,r,f=W)=>poly(Array.from({length:18},(_,i)=>[xc+r*Math.cos(i*Math.PI/9),yc+r*Math.sin(i*Math.PI/9),z]),f);
+const fRect=(x,w,z0,z1,y,f,a='')=>poly([[x,y,z0],[x+w,y,z0],[x+w,y,z1],[x,y,z1]],f,a);
+const fLine=(x,w,z,y=56)=>seg([x,y,z],[x+w,y,z]);
+const CAV='#DDD9D1';
+const kTop=(x0=0,w=150)=>box(x0,0,86,w,60,4,GL,GL,GL);
+const jarI=(x,y,z,h=12,f=W)=>box(x,y,z,7,7,h,f,f,f,'stroke-width="1"');
+const doorL=(y0,y1,z0,z1,f=W)=>poly([[0,y0,z0],[0,y1,z0],[0,y1,z1],[0,y0,z1]],f);
+const rattanL=(y0,y1,z0,z1)=>{let s='';for(let y=y0;y<=y1;y+=5)for(let z=z0;z<=z1;z+=6)s+=dot(0,y,z,1.1,'none',`stroke="${G}" stroke-width="0.8"`);return s;};
+const shelvesCol=(cav,lit)=>box(0,0,0,50,56,200)+fRect(3,44,4,196,56,cav)
+  +(lit?seg([4,54,193],[46,54,193],`stroke="${G}" stroke-width="3.5"`):'')
+  +[40,85,130].map(z=>box(3,4,z,44,50,3,GL,GL,GL)+jarI(8,22,z+3,14)+jarI(20,26,z+3,10,G)+jarI(32,20,z+3,16)).join('')
+  +jarI(10,24,6,18)+jarI(26,24,6,14,G)
+  +(lit?[10,25,40].map(x=>seg([x,54,190],[x-6,60,150],`stroke="${G}" stroke-width="1.4" stroke-dasharray="3 3"`)).join(''):'');
+const sideRun=()=>box(-60,0,0,60,56,86)+fLine(-60,60,43)+box(-60,0,86,60,60,4,GL,GL,GL);
+const rightCol=()=>box(50,0,0,46,56,200)+fLine(50,46,100);
+
+/* ===== Planta adaptable a la forma elegida ===== */
+const stvV=(x,y,f=W)=>R(x-7,y-10,14,20,f,'rx="1.5"')+C(x-3,y-4.5,2.6)+C(x+3,y-4.5,2.6)+C(x-3,y+4.5,2.6)+C(x+3,y+4.5,2.6);
+const FORMS={
+ 'Lineal':{walls:[[17,13,126,18]],sink:[60,22,'h'],stove:[100,22,'h'],isla:[46,56,68,26],pen:[125,31,18,56]},
+ 'En L':{walls:[[17,13,126,18],[17,31,18,58]],sink:[26,62,'v'],stove:[84,22,'h'],isla:[56,56,64,24],pen:[125,31,18,50]},
+ 'En U':{walls:[[17,13,126,18],[17,31,18,58],[125,31,18,58]],sink:[26,62,'v'],stove:[80,22,'h'],isla:[54,52,56,22],pen:[81,71,44,18]},
+ 'Paralela':{walls:[[17,13,126,18],[17,89,126,18]],sink:[60,22,'h'],stove:[100,22,'h'],isla:[48,50,64,22],pen:[125,31,18,36]}
+};
+const fx=(k,x,y,o,f)=>k==='sink'?(o==='v'?snkV(x,y,f):snk(x,y,f)):(o==='v'?stvV(x,y,f):stv(x,y,f));
+const plan=o=>{const F=FORMS[ans.forma]||FORMS['Lineal'];
+  let s=room()+F.walls.map(r=>R(r[0],r[1],r[2],r[3],W)).join('');
+  const ex=o.extra==='Isla'?F.isla:o.extra==='Península'?F.pen:null;
+  if(ex)s+=R(ex[0],ex[1],ex[2],ex[3],o.hiExtra?G:W);
+  const onEx=ex?['sink','stove'].filter(k=>o[k]==='extra'):[];
+  ['sink','stove'].forEach(k=>{
+    let p=F[k];
+    if(ex&&o[k]==='extra'){const h=ex[2]>=ex[3];let cx=ex[0]+ex[2]/2,cy=ex[1]+ex[3]/2;
+      if(onEx.length===2){const d=(k==='sink'?-1:1)*13;if(h)cx+=d;else cy+=d;}
+      p=[cx,cy,h?'h':'v'];}
+    s+=fx(k,p[0],p[1],p[2],o.hi===k?G:W);});
+  return s;};
+const exUb=k=>ans[k]==='En la isla o península'?'extra':'wall';
+
+Object.assign(IL,{
+ 'extra:Isla':()=>plan({extra:'Isla',hiExtra:1}),
+ 'extra:Península':()=>plan({extra:'Península',hiExtra:1}),
+ 'extra:Ninguno':()=>plan({}),
+ 'cocinaUbic:En la isla o península':()=>plan({extra:ans.extra,stove:'extra',sink:'wall',hi:'stove'}),
+ 'cocinaUbic:En el mesón de pared':()=>plan({extra:ans.extra,stove:'wall',sink:'wall',hi:'stove'}),
+ 'fregUbic:En la isla o península':()=>plan({extra:ans.extra,stove:exUb('cocinaUbic'),sink:'extra',hi:'sink'}),
+ 'fregUbic:En el mesón de pared':()=>plan({extra:ans.extra,stove:exUb('cocinaUbic'),sink:'wall',hi:'sink'}),
+
+ // ---------- ACCESORIOS en isométrica ----------
+ 'acc:Platera extraíble':iso(52,46,.5)+box(0,0,0,50,56,86)+fLine(0,50,43)+box(50,0,0,60,56,86)+fRect(52,56,4,52,56,CAV)+fLine(50,60,56)+box(110,0,0,40,56,86)+fLine(110,40,43)+kTop()
+   +tray(52,36,8,56,62,4,'#E3E0D9',GL,
+      [56,64,72].map(x=>box(x,42,8,6,6,18,BLL,BLL,BLL,'stroke-width="1"')).join('')+[56,64].map(x=>box(x,52,8,6,6,18,BLL,BLL,BLL,'stroke-width="1"')).join('')
+      +box(58,70,8,20,20,12,W)+discZ(68,80,20,9,W)+dot(68,80,22,1.6,N)
+      +[86,91,96,101].map(x=>discX(x,66,26,16,W)).join(''))
+   +[[52,36],[108,36],[108,98]].map(([x,y])=>seg([x,y,12],[x,y,34],gS)).join('')+seg([52,36,34],[108,36,34],gS)+seg([108,36,34],[108,98,34],gS)
+   +box(50,98,4,60,3,30,W),
+ 'acc:Cajones internos':iso(52,46,.5)+box(0,0,0,50,56,86)+fLine(0,50,43)+box(50,0,0,60,56,86)+fRect(52,56,4,84,56,CAV)+box(110,0,0,40,56,86)+fLine(110,40,43)+kTop()
+   +tray(54,26,6,52,66,20,G,GL)+tray(54,14,46,52,58,16,G,GL)
+   +fRect(50,60,4,84,94,'none',`stroke-dasharray="4 3"`)+(()=>{const p=pt(48,96,70);return T(f1(p[0]-6),f1(p[1]),'frente',8);})(),
+ 'acc:Cajones ventilados para verduras':iso(66,46,.5)+box(0,0,0,60,56,86)+fRect(2,56,4,84,56,CAV)+box(60,0,0,60,56,86)+fLine(60,60,30)+fLine(60,60,58)+kTop(0,120)
+   +doorL(56,104,4,84)+rattanL(62,98,12,76)
+   +tray(4,8,62,52,48,9,W,GL,[[12,20],[22,24],[32,20],[42,26]].map(([x,y])=>seg([x,y,72],[x+8,y+14,74],'stroke="#C9B44A" stroke-width="3.5"')).join(''))
+   +tray(4,14,34,52,56,9,W,GL,[[14,26],[26,30],[38,26],[20,44],[34,46],[46,40]].map(([x,y])=>dot(x,y,38,3.4,'#C9A26B')).join(''))
+   +tray(4,44,4,52,58,11,W,GL,[[14,56],[28,60],[42,56],[18,78],[34,82],[48,76]].map(([x,y])=>dot(x,y,10,4.2,'#E3B98E')).join('')),
+
+ // ---------- DESPENSA en isométrica ----------
+ 'despensa:Despensero extraíble':iso(86,86,.36)+sideRun()+box(0,0,0,50,56,200)+fRect(2,46,4,196,56,CAV)+rightCol()
+   +seg([4,50,8],[4,50,196],gS)+seg([46,50,8],[46,50,196],gS)
+   +[10,55,100,145].map(z=>box(4,50,z,42,62,3,GL,GL,GL)+jarI(10,58,z+3,14)+jarI(24,74,z+3,18,G)+jarI(34,92,z+3,12)).join('')
+   +box(0,112,2,50,3,196,W),
+ 'despensa:Repisas normales':iso(86,86,.36)+sideRun()+shelvesCol(CAV,false)+rightCol(),
+ 'despensa:Bandejas interiores extraíbles':iso(86,86,.36)+sideRun()+box(0,0,0,50,56,200)+fRect(2,46,4,196,56,CAV)+rightCol()
+   +doorL(56,104,4,196)
+   +tray(4,6,10,42,48,8,W,GL,jarI(12,20,10,12)+jarI(26,24,10,16))
+   +tray(4,6,130,42,48,8,W,GL,jarI(12,20,130,14)+jarI(28,22,130,10))
+   +tray(4,6,170,42,48,8,W,GL,jarI(14,22,170,12))
+   +tray(4,40,70,42,64,10,G,GL,jarI(10,52,70,14)+jarI(22,60,70,20)+jarI(34,72,70,12)+jarI(14,82,70,10)),
+ 'luzDesp:Sí, al abrir':iso(86,86,.36)+sideRun()+shelvesCol(GLOW,true)+rightCol(),
+ 'luzDesp:No':iso(86,86,.36)+sideRun()+shelvesCol('#CFCAC0',false)+rightCol(),
+
+ // ---------- VITRINA DE EXHIBICIÓN ----------
+ 'vitrinaEx:Sí':iso(86,86,.36)+sideRun()+box(0,0,0,50,50,200,DK,DK,DK)+fRect(3,44,4,196,50,GLOW)
+   +[30,70,110,150].map(z=>box(3,3,z,44,47,2,GL,GL,GL)+[12,26,40].map(x=>{const p=pt(x,30,z+2);return P(`M${f1(p[0]-3)} ${f1(p[1]-10)} Q${f1(p[0]-3)} ${f1(p[1]-5)} ${f1(p[0])} ${f1(p[1]-5)} Q${f1(p[0]+3)} ${f1(p[1]-5)} ${f1(p[0]+3)} ${f1(p[1]-10)} Z`,W,'stroke-width="1"')+L(f1(p[0]),f1(p[1]-5),f1(p[0]),f1(p[1]),'stroke-width="1"');}).join('')+seg([4,48,z+30],[46,48,z+30],`stroke="${G}" stroke-width="2.5"`)).join('')
+   +fRect(0,50,0,200,50,BLL,'fill-opacity="0.25" stroke="'+DK+'" stroke-width="3"')+poly([[50,0,0],[50,50,0],[50,50,200],[50,0,200]],BLL,'fill-opacity="0.3" stroke="'+DK+'" stroke-width="3"'),
+ 'vitrinaEx:No':no(),
+
+ // ---------- SALPICADERO en isométrica ----------
+ 'salpicadero:Mismo material del mesón':iso(45,104,.5)+poly([[0,0,90],[150,0,90],[150,0,150],[0,0,150]],GL)
+   +seg([10,0,100],[50,0,140],`stroke="${G}" stroke-width="1.4"`)+seg([60,0,95],[120,0,146],`stroke="${G}" stroke-width="1.4"`)+seg([110,0,92],[145,0,118],`stroke="${G}" stroke-width="1.4"`)
+   +box(0,0,0,150,56,86)+kTop()+seg([20,10,90],[70,50,90],`stroke="${G}" stroke-width="1.4"`)+seg([80,6,90],[140,44,90],`stroke="${G}" stroke-width="1.4"`)
+   +box(0,0,150,150,34,50)+seg([50,34,150],[50,34,200])+seg([100,34,150],[100,34,200]),
+ 'salpicadero:Porcelanato':iso(45,104,.5)+poly([[0,0,90],[150,0,90],[150,0,150],[0,0,150]],'#EFEDE8')
+   +seg([50,0,90],[50,0,150])+seg([100,0,90],[100,0,150])+seg([0,0,120],[150,0,120])
+   +box(0,0,0,150,56,86)+kTop()
+   +box(0,0,150,150,34,50)+seg([50,34,150],[50,34,200])+seg([100,34,150],[100,34,200])
+});
+/* ajustes: escalas más grandes + vista oblicua frontal */
+const isoO=(ox,oy,s)=>{IS={ox,oy,s,m:'o'};return '';};
+const modScene=(cavTop)=>box(-20,0,0,20,56,86)+box(0,0,0,60,56,86)+fRect(2,56,4,cavTop,56,CAV)+(cavTop<80?fLine(0,60,cavTop+4):'')+box(60,0,0,40,56,86)+fLine(60,40,43)+box(-20,0,86,120,60,4,GL,GL,GL);
+const colScene=()=>box(0,0,0,50,56,200)+fRect(2,46,4,196,56,CAV);
+Object.assign(IL,{
+ 'acc:Platera extraíble':iso(72,62,.6)+modScene(50)
+   +tray(2,30,8,56,66,4,'#E3E0D9',GL,
+      [6,15,24].map(x=>box(x,36,12,7,7,20,BLL,BLL,BLL,'stroke-width="1"')).join('')+[6,15].map(x=>box(x,47,12,7,7,20,BLL,BLL,BLL,'stroke-width="1"')).join('')
+      +box(8,64,12,20,20,12,W)+discZ(18,74,24,9,W)+dot(18,74,26,2,N)
+      +[36,41,46,51].map(x=>discX(x,62,30,17,W)).join(''))
+   +seg([2,30,12],[2,30,40],gS)+seg([58,30,12],[58,30,40],gS)+seg([58,96,12],[58,96,40],gS)+seg([2,30,40],[58,30,40],gS)+seg([58,30,40],[58,96,40],gS)
+   +box(0,96,4,60,3,30,W),
+ 'acc:Cajones internos':iso(72,62,.6)+modScene(84)
+   +tray(4,24,8,52,62,22,G,GL)+tray(4,12,48,52,54,18,G,GL)
+   +fRect(0,60,4,86,92,'none','stroke-dasharray="5 4" stroke-width="1.6"'),
+ 'acc:Cajones ventilados para verduras':iso(74,50,.56)+box(0,0,0,60,56,86)+fRect(2,56,4,84,56,CAV)+box(60,0,0,50,56,86)+fLine(60,50,30)+fLine(60,50,58)+kTop(0,110)
+   +doorL(56,104,4,84)+rattanL(62,98,12,76)
+   +tray(4,8,62,52,48,9,W,GL,[[12,20],[22,24],[32,20],[42,26]].map(([x,y])=>seg([x,y,72],[x+8,y+14,74],'stroke="#C9B44A" stroke-width="4"')).join(''))
+   +tray(4,14,34,52,56,9,W,GL,[[14,26],[26,30],[38,26],[20,44],[34,46],[46,40]].map(([x,y])=>dot(x,y,38,3.8,'#C9A26B')).join(''))
+   +tray(4,44,4,52,58,11,W,GL,[[14,56],[28,60],[42,56],[18,78],[34,82],[48,76]].map(([x,y])=>dot(x,y,10,4.6,'#E3B98E')).join('')),
+ 'despensa:Despensero extraíble':iso(78,86,.42)+colScene()+rightCol()
+   +seg([4,50,8],[4,50,196],gS)+seg([46,50,8],[46,50,196],gS)
+   +[10,55,100,145].map(z=>box(4,50,z,42,62,3,GL,GL,GL)+jarI(10,58,z+3,14)+jarI(24,74,z+3,18,G)+jarI(34,92,z+3,12)).join('')
+   +box(0,112,2,50,3,196,W),
+ 'despensa:Repisas normales':iso(78,86,.42)+shelvesCol(CAV,false)+rightCol(),
+ 'despensa:Bandejas interiores extraíbles':iso(78,86,.42)+colScene()+rightCol()+doorL(56,104,4,196)
+   +tray(4,6,10,42,48,8,W,GL,jarI(12,20,10,12)+jarI(26,24,10,16))
+   +tray(4,6,130,42,48,8,W,GL,jarI(12,20,130,14)+jarI(28,22,130,10))
+   +tray(4,6,170,42,48,8,W,GL,jarI(14,22,170,12))
+   +tray(4,40,70,42,64,10,G,GL,jarI(10,52,70,14)+jarI(22,60,70,20)+jarI(34,72,70,12)+jarI(14,82,70,10)),
+ 'luzDesp:Sí, al abrir':iso(78,86,.42)+shelvesCol(GLOW,true)+rightCol(),
+ 'luzDesp:No':iso(78,86,.42)+shelvesCol('#CFCAC0',false)+rightCol(),
+ 'vitrinaEx:Sí':iso(78,86,.42)+box(0,0,0,50,50,200,DK,DK,DK)+fRect(3,44,4,196,50,GLOW)
+   +[30,70,110,150].map(z=>box(3,3,z,44,47,2,GL,GL,GL)+[12,26,40].map(x=>{const p=pt(x,30,z+2);return P(`M${f1(p[0]-3.5)} ${f1(p[1]-12)} Q${f1(p[0]-3.5)} ${f1(p[1]-6)} ${f1(p[0])} ${f1(p[1]-6)} Q${f1(p[0]+3.5)} ${f1(p[1]-6)} ${f1(p[0]+3.5)} ${f1(p[1]-12)} Z`,W,'stroke-width="1"')+L(f1(p[0]),f1(p[1]-6),f1(p[0]),f1(p[1]),'stroke-width="1"');}).join('')+seg([4,48,z+32],[46,48,z+32],`stroke="${G}" stroke-width="2.5"`)).join('')
+   +fRect(0,50,0,200,50,BLL,'fill-opacity="0.25" stroke="'+DK+'" stroke-width="3"')+poly([[50,0,0],[50,50,0],[50,50,200],[50,0,200]],BLL,'fill-opacity="0.3" stroke="'+DK+'" stroke-width="3"')
+   +box(50,0,0,46,56,200)+fLine(50,46,100),
+ // salpicadero: vista oblicua frontal, la pared mira de frente
+ 'salpicadero:Mismo material del mesón':isoO(22,112,.6)+poly([[0,0,90],[150,0,90],[150,0,160],[0,0,160]],GL)
+   +seg([8,0,96],[56,0,154],`stroke="${G}" stroke-width="1.6"`)+seg([62,0,92],[128,0,158],`stroke="${G}" stroke-width="1.6"`)+seg([112,0,94],[148,0,124],`stroke="${G}" stroke-width="1.6"`)
+   +box(0,0,40,150,56,46)+kTop()+seg([10,40,90],[60,4,90],`stroke="${G}" stroke-width="1.6"`)+seg([70,50,90],[130,6,90],`stroke="${G}" stroke-width="1.6"`)
+   +box(0,0,160,150,24,40)+seg([50,24,160],[50,24,200])+seg([100,24,160],[100,24,200]),
+ 'salpicadero:Porcelanato':isoO(22,112,.6)+poly([[0,0,90],[150,0,90],[150,0,160],[0,0,160]],'#EFEDE8')
+   +[50,100].map(x=>seg([x,0,90],[x,0,160],'stroke-width="1.2"')).join('')+seg([0,0,125],[150,0,125],'stroke-width="1.2"')
+   +box(0,0,40,150,56,46)+kTop()
+   +box(0,0,160,150,24,40)+seg([50,24,160],[50,24,200])+seg([100,24,160],[100,24,200])
+});
+/* vista 3/4 auto-ajustada a la tarjeta */
+const fit3d=(fn,pad=7)=>{IS={ox:0,oy:0,s:1,m:'d',rec:[]};fn();const xs=IS.rec.map(p=>p[0]),ys=IS.rec.map(p=>p[1]);
+  const x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(...xs)-x0,h=Math.max(...ys)-y0;
+  const s=Math.min((160-2*pad)/w,(120-2*pad)/h);IS={m:'d',s,ox:(160-w*s)/2-x0*s,oy:(120-h*s)/2-y0*s};return fn();};
+const discY=(xc,y,zc,r,f=W)=>poly(Array.from({length:18},(_,i)=>[xc+r*Math.cos(i*Math.PI/9),y,zc+r*Math.sin(i*Math.PI/9)]),f);
+const modS=(cavTop)=>box(-20,0,0,20,56,86)+box(0,0,0,60,56,86)+fRect(2,56,4,cavTop,56,CAV)+(cavTop<80?fLine(0,60,cavTop+4):'')+box(60,0,0,30,56,86)+fLine(60,30,43)+box(-20,0,86,110,60,4,GL,GL,GL);
+const colS=()=>box(0,0,0,50,56,200)+fRect(2,46,4,196,56,CAV);
+const rCol=()=>box(50,0,0,40,56,200)+fLine(50,40,100);
+const shelvesS=(cav,lit)=>box(0,0,0,50,56,200)+fRect(2,46,4,196,56,cav)
+  +(lit?seg([4,55,194],[46,55,194],`stroke="${G}" stroke-width="4"`)+[10,25,40].map(x=>seg([x,56,190],[x-4,64,150],`stroke="${G}" stroke-width="1.4" stroke-dasharray="3 3"`)).join(''):'')
+  +[45,90,135].map(z=>box(3,6,z,44,50,3,GL,GL,GL)+jarI(8,30,z+3,16)+jarI(20,34,z+3,12,G)+jarI(32,28,z+3,18)).join('')
+  +jarI(10,30,6,18)+jarI(26,32,6,14,G);
+Object.assign(IL,{
+ 'acc:Platera extraíble':fit3d(()=>modS(50)
+   +tray(2,30,8,56,66,4,'#E3E0D9',GL,
+      [6,15,24].map(x=>box(x,36,12,7,7,20,BLL,BLL,BLL,'stroke-width="1"')).join('')+[6,15].map(x=>box(x,46,12,7,7,20,BLL,BLL,BLL,'stroke-width="1"')).join('')
+      +[60,66,72,78].map(y=>discY(44,y,30,15,W)).join('')
+      +box(6,66,12,20,20,12,W)+discZ(16,76,24,9,W)+dot(16,76,26,2,N))
+   +seg([2,30,12],[2,30,42],gS)+seg([58,30,12],[58,30,42],gS)+seg([58,96,12],[58,96,42],gS)+seg([2,30,42],[58,30,42],gS)+seg([58,30,42],[58,96,42],gS)
+   +box(0,96,4,60,3,28,W)),
+ 'acc:Cajones internos':fit3d(()=>modS(84)
+   +tray(4,24,8,52,62,22,G,GL)+tray(4,12,48,52,54,18,G,GL)
+   +fRect(0,60,4,86,92,'none','stroke-dasharray="5 4" stroke-width="1.6"')),
+ 'acc:Cajones ventilados para verduras':fit3d(()=>box(0,0,0,60,56,86)+fRect(2,56,4,84,56,CAV)+box(60,0,0,40,56,86)+fLine(60,40,30)+fLine(60,40,58)+kTop(0,100)
+   +doorL(56,104,4,84)+rattanL(62,98,12,76)
+   +tray(4,8,62,52,48,9,W,GL,[[12,20],[24,24],[36,20]].map(([x,y])=>seg([x,y,72],[x+12,y+6,74],'stroke="#C9B44A" stroke-width="4"')).join(''))
+   +tray(4,14,34,52,56,9,W,GL,[[14,30],[26,34],[38,30],[20,48],[34,50],[46,44]].map(([x,y])=>dot(x,y,38,3.8,'#C9A26B')).join(''))
+   +tray(4,44,4,52,58,11,W,GL,[[14,60],[28,64],[42,60],[18,82],[34,86],[48,80]].map(([x,y])=>dot(x,y,10,4.6,'#E3B98E')).join(''))),
+ 'despensa:Despensero extraíble':fit3d(()=>colS()+rCol()
+   +seg([46,50,8],[46,50,196],gS)+seg([46,112,8],[46,112,196],gS)
+   +[10,55,100,145].map(z=>box(4,50,z,42,62,3,GL,GL,GL)+jarI(30,56,z+3,14)+jarI(34,72,z+3,18,G)+jarI(30,90,z+3,12)).join('')
+   +box(0,112,2,50,3,196,W)+(()=>{const p=pt(20,116,100);return '';})()),
+ 'despensa:Repisas normales':fit3d(()=>shelvesS(CAV,false)+rCol()),
+ 'despensa:Bandejas interiores extraíbles':fit3d(()=>colS()+rCol()+doorL(56,100,4,196)
+   +tray(4,6,10,42,48,8,W,GL,jarI(12,20,10,12)+jarI(26,24,10,16))
+   +tray(4,6,130,42,48,8,W,GL,jarI(12,20,130,14)+jarI(28,22,130,10))
+   +tray(4,6,170,42,48,8,W,GL,jarI(14,22,170,12))
+   +tray(4,40,70,42,60,10,G,GL,jarI(10,50,70,14)+jarI(22,58,70,20)+jarI(34,70,70,12)+jarI(14,80,70,10))),
+ 'luzDesp:Sí, al abrir':fit3d(()=>shelvesS(GLOW,true)+rCol()),
+ 'luzDesp:No':fit3d(()=>shelvesS('#CFCAC0',false)+rCol()),
+ 'vitrinaEx:Sí':fit3d(()=>box(0,0,0,50,50,200,DK,DK,DK)+fRect(3,44,4,196,50,GLOW)
+   +[30,72,114,156].map(z=>box(3,3,z,44,47,2,GL,GL,GL)+[12,25,38].map(x=>{const p=pt(x,26,z+2);return P(`M${f1(p[0]-3.5)} ${f1(p[1]-13)} Q${f1(p[0]-3.5)} ${f1(p[1]-7)} ${f1(p[0])} ${f1(p[1]-7)} Q${f1(p[0]+3.5)} ${f1(p[1]-7)} ${f1(p[0]+3.5)} ${f1(p[1]-13)} Z`,W,'stroke-width="1"')+L(f1(p[0]),f1(p[1]-7),f1(p[0]),f1(p[1]),'stroke-width="1"');}).join('')+seg([4,48,z+34],[46,48,z+34],`stroke="${G}" stroke-width="2.5"`)).join('')
+   +fRect(0,50,0,200,50,BLL,'fill-opacity="0.22" stroke="'+DK+'" stroke-width="3"')+poly([[50,0,0],[50,50,0],[50,50,200],[50,0,200]],BLL,'fill-opacity="0.3" stroke="'+DK+'" stroke-width="3"')
+   +box(50,0,0,40,56,200)+fLine(50,40,100)),
+ 'salpicadero:Mismo material del mesón':fit3d(()=>poly([[0,0,90],[150,0,90],[150,0,160],[0,0,160]],GL)
+   +seg([8,0,96],[56,0,154],`stroke="${G}" stroke-width="1.6"`)+seg([62,0,92],[128,0,158],`stroke="${G}" stroke-width="1.6"`)+seg([112,0,94],[148,0,124],`stroke="${G}" stroke-width="1.6"`)
+   +box(0,0,40,150,56,46)+kTop()+seg([10,50,90],[60,8,90],`stroke="${G}" stroke-width="1.6"`)+seg([70,56,90],[130,8,90],`stroke="${G}" stroke-width="1.6"`)
+   +box(0,0,160,150,24,36)+seg([50,24,160],[50,24,196])+seg([100,24,160],[100,24,196])),
+ 'salpicadero:Porcelanato':fit3d(()=>poly([[0,0,90],[150,0,90],[150,0,160],[0,0,160]],'#EFEDE8')
+   +[50,100].map(x=>seg([x,0,90],[x,0,160],'stroke-width="1.2"')).join('')+seg([0,0,125],[150,0,125],'stroke-width="1.2"')
+   +box(0,0,40,150,56,46)+kTop()
+   +box(0,0,160,150,24,36)+seg([50,24,160],[50,24,196])+seg([100,24,160],[100,24,196]))
+});
+Object.assign(IL,{
+ 'islaQue:Solo mesón de trabajo':()=>plan({extra:ans.extra,hiExtra:1}),
+ 'islaQue:Fregadero':()=>plan({extra:ans.extra,sink:'extra',hi:'sink'}),
+ 'islaQue:Encimera':()=>plan({extra:ans.extra,stove:'extra',hi:'stove'})
+});
+const ill=(qid,lab)=>{let v=IL[qid+':'+lab];if(typeof v==='function')v=v();return sv(v||(/^(Ninguno|Ninguna|No)$/.test(lab)?no():''));};
+
+/* ================= DECISIONES ================= */
+const has=(id,...v)=>v.includes(ans[id])||(Array.isArray(ans[id])&&v.some(x=>ans[id].includes(x)));
+const STEPS=[
+ {t:'Distribución',d:'Empecemos por la forma de tu cocina.',qs:[
+   {id:'forma',q:'¿Qué forma tiene tu cocina?',n:'Vista en planta · se confirma en la visita',o:[['Lineal','Todo en una pared'],['En L','Dos paredes'],['En U','Tres paredes'],['Paralela','Dos mesones enfrentados']]},
+   {id:'extra',q:'¿Quieres un mesón extra?',o:[['Isla','Mesón suelto al centro'],['Península','Unido por un extremo'],['Ninguno']]},
+   {id:'islaQue',q:'¿Qué va en la isla o península?',show:()=>has('extra','Isla','Península'),o:[['Solo mesón de trabajo'],['Fregadero'],['Encimera','La cocina']]},
+   {id:'islaUso',q:'¿Para qué más usarías la isla o península?',show:()=>has('extra','Isla','Península'),o:[['Solo trabajo'],['Desayunador con bancos','El mesón vuela para las piernas']]}
+ ]},
+ {t:'Mesón',d:'El mesón es de piedra sinterizada; solo definimos el canto.',qs:[
+   {id:'canto',q:'¿Cómo quieres el canto del mesón?',o:[['Delgado','Del espesor de la placa'],['Con faldón de 5 cm']]}
+ ]},
+ {t:'Puertas y apertura',d:'El modelo y color del tirador se eligen después, en acabados.',qs:[
+   {id:'puerta',q:'¿Qué estilo de puerta?',o:[['Lisa'],['Shaker (con marco)']]},
+   {id:'apertura',q:'¿Con tirador o sin tirador?',o:[['Con tirador'],['Perfil gola','Sin tirador visible']]}
+ ]},
+ {t:'Accesorios',d:'Lo que va dentro de los muebles. Marca todos los que quieras.',qs:[
+   {id:'acc',multi:1,q:'¿Qué accesorios quieres en tus muebles?',o:[['Platera extraíble','Platos, vasos y ollas en un cajón'],['Cajones internos','Un frente grande, cajones adentro'],['Especiero extraíble','Junto a la cocina'],['Bandeja extraíble para electrodomésticos','Licuadora, freidora de aire'],['Torre extraíble para escobas'],['Cajones ventilados para verduras','Frutas, papas, cebollas']]}
+ ]},
+ {t:'Muebles bajos',d:'Accesorios extraíbles detrás de las puertas.',qs:[
+   {id:'esquina',q:'¿Qué hacemos con la esquina?',n:'Vista en planta',show:()=>has('forma','En L','En U'),o:[['Esquinero mágico','Canastas que salen en dos tiempos'],['Carrusel giratorio'],['Repisa fija']]},
+   {id:'bajoFreg',q:'¿Bajo el fregadero?',o:[['Puertas normales'],['Cajón en U','Rodea el tubo del desagüe']]},
+   {id:'basura',q:'¿Dónde va la basura?',o:[['Extraíble junto al fregadero','Dos tachos, al lado del fregadero'],['Con separación de reciclaje'],['Fuera del mueble']]},
+ ]},
+ {t:'Despensa',d:'',qs:[
+   {id:'despensa',q:'¿Cómo quieres la columna de despensa?',o:[['Despensero extraíble','Sale completo'],['Repisas normales'],['Bandejas interiores extraíbles'],['Sin despensa']]},
+   {id:'luzDesp',q:'¿Luz dentro de la despensa?',show:()=>!has('despensa','Sin despensa'),o:[['Sí, al abrir'],['No']]}
+ ]},
+ {t:'Muebles altos',d:'',qs:[
+   {id:'modulos',multi:1,q:'¿Quieres algún módulo especial?',o:[['Vitrina con vidrio'],['Repisas abiertas'],['Ninguno']]},
+   {id:'vitrinaEx',q:'¿Quieres una vitrina de exhibición?',n:'Columna de vidrio con luz, para copas, vajilla o colecciones',o:[['Sí'],['No']]},
+   {id:'campana',q:'¿Cómo quieres la campana?',o:()=>{const o=[['Oculta en mueble alto'],['A la vista en la pared']];if(has('islaQue','Encimera'))o.push(['Campana de isla']);return o;}}
+ ]},
+ {t:'Fregadero, grifería y salpicadero',d:'',qs:[
+   {id:'pozas',q:'¿Cómo quieres el fregadero?',o:[['Una poza'],['Doble poza'],['Con escurridor integrado']]},
+   {id:'montaje',q:'¿Cómo va montado?',o:[['Sobre el mesón'],['Bajo el mesón','Se limpia más fácil']]},
+   {id:'grifo',q:'¿Qué grifería?',o:[['Monomando normal'],['Con ducha extraíble']]},
+   {id:'salpicadero',q:'¿Qué va en el salpicadero?',o:[['Mismo material del mesón'],['Porcelanato']]}
+ ]},
+ {t:'Electrodomésticos',d:'',qs:[
+   {id:'cocinaPie',q:'¿Tienes una cocina de pie que vas a conservar?',o:[['Sí'],['No, va encimera','Con horno empotrado']]},
+   {id:'energia',q:'¿La encimera es a gas o de inducción?',show:()=>!has('cocinaPie','Sí'),o:[['Gas'],['Inducción']]},
+   {id:'horno',q:'¿Dónde va el horno?',show:()=>!has('cocinaPie','Sí'),o:[['Bajo la encimera'],['En columna, a la altura de la vista']]},
+ ]},
+ {t:'Iluminación',d:'',qs:[
+   {id:'luzBajo',q:'¿Luz LED bajo los muebles altos?',o:[['Sí','Ilumina el mesón'],['No']]},
+   {id:'lamparas',q:'¿Lámparas sobre la isla o península?',show:()=>has('extra','Isla','Península'),o:[['Colgantes (2 o 3)'],['Una lámpara lineal'],['Ninguna']]},
+   {id:'tono',q:'¿Qué tono de luz?',o:[['Cálida','Amarillenta, acogedora'],['Neutra','Blanca, más clara']]}
+ ]},
+ {t:'Detalles especiales',d:'Lo que hace que tu cocina sea solo tuya. Toca lo que te guste y cuéntanos más abajo.',qs:[
+   {id:'detalles',multi:1,q:'¿Algo de esto te gustaría?',o:[['Coffee station'],['Rincón de bar o vinos'],['Rincón de mascotas']]},
+   {id:'detallesTxt',text:1,q:'Cuéntanos algo que te encante o que siempre te ha faltado en tu cocina',ph:'Por ejemplo: colecciono tazas, hago pan los domingos, tengo muchas especias…'}
+ ]},
+ {t:'Resumen',summary:1}
+];
+
+const ans={};let step=0;
+const $=s=>document.querySelector(s);
+const optsOf=q=>typeof q.o==='function'?q.o():q.o;
+const visible=q=>!q.show||q.show();
+
+function render(){
+  const S=STEPS[step];
+  $('#prog').style.width=(step/(STEPS.length-1)*100)+'%';
+  $('#stepinfo').textContent=S.summary?'Listo':`Paso ${step+1} de ${STEPS.length-1}`;
+  $('#back').disabled=step===0;
+  $('#next').textContent=step===STEPS.length-2?'Ver resumen':'Siguiente';
+  $('#next').style.display=S.summary?'none':'';
+  if(S.summary){renderSummary();return;}
+  let h=`<h1>${S.t}</h1>${S.d?`<p class="lead">${S.d}</p>`:''}`;
+  S.qs.filter(visible).forEach(q=>{
+    h+=`<div class="q"><h2>${q.q}</h2>${q.multi?'<p>Puedes elegir varios</p>':''}${q.n?`<p>${q.n}</p>`:''}</div>`;
+    if(q.text){h+=`<textarea data-t="${q.id}" placeholder="${q.ph}">${ans[q.id]||''}</textarea>`;return;}
+    h+='<div class="grid">';
+    optsOf(q).forEach(([lab,sub])=>{
+      const on=q.multi?(ans[q.id]||[]).includes(lab):ans[q.id]===lab;
+      h+=`<button class="opt ${on?'on':''}" data-q="${q.id}" data-v="${lab}" data-m="${q.multi?1:0}">
+        <div class="img">${ill(q.id,lab)}</div>
+        <div class="lbl">${lab}${sub?`<small>${sub}</small>`:''}</div></button>`;
+    });
+    h+='</div>';
+  });
+  $('#screen').innerHTML=h;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.opt');if(!b)return;
+  const id=b.dataset.q,v=b.dataset.v;
+  if(b.dataset.m==='1'){
+    let a=ans[id]||[];
+    if(v==='Ninguno')a=a.includes(v)?[]:[v];
+    else{a=a.filter(x=>x!=='Ninguno');a=a.includes(v)?a.filter(x=>x!==v):[...a,v];}
+    ans[id]=a;
+  }else ans[id]=ans[id]===v?undefined:v;
+  const y=window.scrollY;render();window.scrollTo(0,y);
+});
+document.addEventListener('input',e=>{if(e.target.dataset.t)ans[e.target.dataset.t]=e.target.value;});
+$('#next').onclick=()=>{if(step<STEPS.length-1){step++;render();}};
+$('#back').onclick=()=>{if(step>0){step--;render();}};
+
+function fmt(v){return Array.isArray(v)?(v.length?v.join(', '):'—'):(v||'—');}
+function renderSummary(){
+  let h=`<h1>Tu cocina</h1><p class="lead">Este es el resumen de lo que elegiste. Con esto empezamos a diseñar.</p>`;
+  STEPS.filter(s=>!s.summary).forEach(S=>{
+    const rows=S.qs.filter(visible).map(q=>`<div class="row"><b>${q.q}</b><span>${fmt(ans[q.id])}</span></div>`).join('');
+    h+=`<div class="sec">${S.t}</div><div class="sum">${rows}</div>`;
+  });
+  h+=`<div class="std"><b>Incluido como estándar:</b> mesón de piedra sinterizada, muebles y cajones de melamina, cierre lento.</div>`;
+  h+=`<div class="sec">Tus datos</div><div class="fields">
+    <label>Nombre<input id="f_nombre"></label>
+    <label>Teléfono<input id="f_tel"></label>
+    <label>Ciudad y dirección de la obra<input id="f_dir"></label>
+    <label>Medidas aproximadas<input id="f_med" placeholder="o «por confirmar en visita»"></label>
+  </div>
+  <div class="actions">
+    <button class="btn pri" onclick="window.print()">Guardar en PDF</button>
+    <button class="btn" onclick="enviar()">Enviar por correo</button>
+    <button class="btn" onclick="copiar(this)">Copiar respuestas</button>
+    <button class="btn" onclick="step=0;render()">Volver a empezar</button>
+  </div>`;
+  $('#screen').innerHTML=h;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function textoRespuestas(){
+  const g=id=>(document.getElementById(id)||{}).value||'';
+  let t=`Cliente: ${g('f_nombre')}\nTeléfono: ${g('f_tel')}\nObra: ${g('f_dir')}\nMedidas: ${g('f_med')}\n`;
+  STEPS.filter(s=>!s.summary).forEach(S=>{t+=`\n${S.t.toUpperCase()}\n`;S.qs.filter(visible).forEach(q=>t+=`- ${q.q}: ${fmt(ans[q.id])}\n`);});
+  return t;
+}
+function copiar(b){
+  const t=textoRespuestas();
+  const ok=()=>{b.textContent='¡Copiado!';setTimeout(()=>b.textContent='Copiar respuestas',2000);};
+  try{navigator.clipboard.writeText(t).then(ok,()=>fallback());}catch(e){fallback();}
+  function fallback(){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){}ta.remove();}
+}
+function enviar(){
+  let body='';
+  STEPS.filter(s=>!s.summary).forEach(S=>{
+    body+=`\n${S.t.toUpperCase()}\n`;
+    S.qs.filter(visible).forEach(q=>body+=`- ${q.q}: ${fmt(ans[q.id])}\n`);
+  });
+  const g=id=>document.getElementById(id).value;
+  body=`Cliente: ${g('f_nombre')}\nTeléfono: ${g('f_tel')}\nObra: ${g('f_dir')}\nMedidas: ${g('f_med')}\n`+body;
+  location.href='mailto:andrey.galarza.arq@gmail.com?subject='+encodeURIComponent('Diseña tu cocina – '+g('f_nombre'))+'&body='+encodeURIComponent(body);
+}
+render();
+</script>
+</body>
+</html>
