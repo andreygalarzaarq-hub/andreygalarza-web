@@ -45,6 +45,7 @@ a{color:#1A1A1A}a:hover{color:#1F4FA0}
 .ag-head.is-compact header{gap:0!important}
 .ag-phero img{transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}.ag-phero:hover img{transform:scale(1.03)}.ag-ptitle{animation:agRise .9s cubic-bezier(.2,.7,.2,1) both .15s}@keyframes agRise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .ag-concept{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,96px);align-items:start;padding:clamp(8px,2vw,24px) 0}.ag-concept-head{display:flex;flex-direction:column;gap:18px;position:sticky;top:90px}.ag-concept-q{margin:0;font-family:"Space Grotesk",sans-serif;font-weight:400;font-size:clamp(28px,3.3vw,46px);line-height:1.1;letter-spacing:-0.02em;color:#1A1A1A}.ag-concept-body{display:flex;flex-direction:column;gap:20px;font-size:clamp(16px,1.25vw,18px);line-height:1.8;color:#4A4A47;max-width:62ch}.ag-chip{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border:1px solid #D6D3CC;border-radius:999px;font-size:13px;color:#3A3A37;background:#FFFFFF}@media (max-width:820px){.ag-concept{grid-template-columns:minmax(0,1fr);gap:28px}.ag-concept-head{position:static;gap:14px}.ag-concept-body{line-height:1.7}}
+@media (max-width:600px){.ag-nav .ag-lang{display:none!important}}.ag-menu-fab{opacity:0;pointer-events:none;transform:scale(.8);transition:opacity .3s,transform .3s}.is-compact .ag-menu-fab{opacity:1;pointer-events:auto;transform:none}.ag-head{position:fixed}.ag-menu{animation:agMenu .35s cubic-bezier(.2,.7,.2,1) both}@keyframes agMenu{from{opacity:0}to{opacity:1}}.ag-mi{animation:agRise .5s cubic-bezier(.2,.7,.2,1) both}.ag-mi:nth-child(2){animation-delay:.05s}.ag-mi:nth-child(3){animation-delay:.1s}.ag-mi:nth-child(4){animation-delay:.15s}.ag-mi:nth-child(5){animation-delay:.2s}.ag-mi:hover{color:#E3C78F!important}
 .ag-track{scrollbar-width:none;scroll-behavior:smooth}.ag-track::-webkit-scrollbar{display:none}
 .ag-step{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}.ag-step:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(27,46,75,.16)}
 .ag-fil{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);grid-template-areas:"img head" "img body";column-gap:clamp(24px,5vw,80px);row-gap:20px}
@@ -66,6 +67,7 @@ a{color:#1A1A1A}a:hover{color:#1F4FA0}
 
 <div aria-hidden="true" style="position: fixed; top: 0; left: 0; z-index: 90; height: 3px; width: {{progress}}; background: {{accent}}; pointer-events: none"></div>
 <div class="{{headClass}}" ref="{{headRef}}">
+<button type="button" class="ag-menu-fab" onClick="{{openMenu}}" aria-label="{{t.mnOpen}}" aria-expanded="{{menuExp}}" style="position: absolute; right: clamp(12px, 3vw, 32px); top: 50%; width: 44px; height: 44px; margin-top: -22px; border-radius: 50%; border: 1px solid #D6D3CC; background: #FFFFFF; color: #1A1A1A; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 3"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
 <header style="max-width: 1240px; margin: 0 auto; padding: 28px 32px 14px; display: flex; flex-direction: column; align-items: center; gap: 14px; border-bottom: 1px solid #D6D3CC">
 <a class="ag-logo-link" href="#inicio" aria-label="{{t.k124}}" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #1A1A1A">
 <svg class="ag-logo" aria-hidden="true" viewBox="0 0 370 640" style="height: 56px; width: auto; display: block; flex: none"><path fill="currentColor" fill-rule="evenodd" d="M192.2 437.0 L192.8 476.5 L290.2 476.2 L290.2 437.2 L289.5 436.5 Z M213.8 327.5 L184.8 327.0 L165.8 329.2 L145.0 336.0 L132.8 342.2 L121.8 349.5 L109.0 361.0 L95.2 378.8 L88.5 391.2 L83.5 404.2 L78.8 424.2 L77.2 453.8 L78.2 468.0 L81.2 483.5 L87.0 500.2 L98.5 521.0 L106.0 530.2 L117.8 541.5 L130.2 550.2 L131.5 550.2 L139.2 555.2 L153.0 560.8 L176.8 566.8 L185.0 567.5 L191.0 567.0 L190.5 525.8 L177.2 522.5 L165.0 518.0 L157.2 513.5 L148.2 506.0 L142.0 499.2 L135.0 488.2 L131.8 481.2 L128.0 468.5 L126.0 456.0 L126.8 434.8 L131.8 414.0 L136.8 403.0 L143.0 394.5 L155.5 383.0 L168.5 375.8 L177.5 372.8 L187.8 371.0 L202.0 371.0 L220.0 374.0 L237.2 381.0 L255.0 393.8 L257.5 394.0 L289.2 366.8 L281.8 359.0 L274.2 353.0 L257.8 342.0 L238.5 333.5 Z M155.2 211.0 L108.8 210.8 L78.0 293.0 L76.2 300.2 L125.2 300.5 Z M168.0 60.0 L249.8 299.5 L250.8 300.5 L299.0 300.2 L299.8 298.8 L297.8 295.2 L289.8 271.8 L211.0 60.5 Z M6.2 6.8 L6.0 634.5 L362.0 634.8 L362.5 7.2 Z M12.0 12.0 L357.5 12.2 L357.2 629.5 L11.5 629.0 Z"></path></svg>
@@ -76,15 +78,33 @@ a{color:#1A1A1A}a:hover{color:#1F4FA0}
 </a>
 <nav class="ag-nav" aria-label="{{t.k125}}" style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 28px; font-size: 15px; font-weight: 500">
 <a href="#filosofia" style="text-decoration: none; padding: 12px 0">{{t.k5}}</a>
-<a href="#servicios" style="text-decoration: none; padding: 12px 0">{{t.k2}}</a>
 <a href="#proyectos" style="text-decoration: none; padding: 12px 0">{{t.k3}}</a>
-<a href="#proceso" style="text-decoration: none; padding: 12px 0">{{t.k4}}</a>
 <a href="#contacto" style="text-decoration: none; padding: 12px 0">{{t.k6}}</a>
-<button type="button" onClick="{{toggleLang}}" aria-label="{{t.langAria}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1px solid #1A1A1A; border-radius: 999px; background: none; font: inherit; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: #1A1A1A; cursor: pointer"><span style="opacity: {{esOp}}">ES</span><span aria-hidden="true" style="opacity: 0.35">|</span><span style="opacity: {{enOp}}">EN</span></button>
+<button type="button" onClick="{{openMenu}}" aria-label="{{t.mnOpen}}" aria-expanded="{{menuExp}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: #1B2E4B; color: #F4F3F0; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><span>{{t.mnLabel}}</span></button>
+<button type="button" class="ag-lang" onClick="{{toggleLang}}" aria-label="{{t.langAria}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1px solid #1A1A1A; border-radius: 999px; background: none; font: inherit; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: #1A1A1A; cursor: pointer"><span style="opacity: {{esOp}}">ES</span><span aria-hidden="true" style="opacity: 0.35">|</span><span style="opacity: {{enOp}}">EN</span></button>
 </nav>
 </header>
 </div>
 <div aria-hidden="true" style="height: {{headH}}"></div>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<div class="ag-menu" role="dialog" aria-modal="true" aria-label="{{t.mnLabel}}" style="position: fixed; inset: 0; z-index: 90; background: #1B2E4B; color: #F4F3F0; display: flex; flex-direction: column; overflow-y: auto">
+<div style="display: flex; justify-content: flex-end; padding: 20px clamp(16px, 3vw, 32px)">
+<button type="button" onClick="{{closeMenu}}" aria-label="{{t.mnClose}}" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(244,243,240,0.35); background: transparent; color: #F4F3F0; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<nav aria-label="{{t.k125}}" style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 0 clamp(24px, 8vw, 120px) 32px">
+<a href="#filosofia" onClick="{{closeMenu}}" class="ag-mi" style="font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 6vw, 48px); letter-spacing: -0.02em; color: #F4F3F0; text-decoration: none; padding: 6px 0">{{t.k5}}</a>
+<a href="#servicios" onClick="{{closeMenu}}" class="ag-mi" style="font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 6vw, 48px); letter-spacing: -0.02em; color: #F4F3F0; text-decoration: none; padding: 6px 0">{{t.k2}}</a>
+<a href="#proyectos" onClick="{{closeMenu}}" class="ag-mi" style="font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 6vw, 48px); letter-spacing: -0.02em; color: #F4F3F0; text-decoration: none; padding: 6px 0">{{t.k3}}</a>
+<a href="#proceso" onClick="{{closeMenu}}" class="ag-mi" style="font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 6vw, 48px); letter-spacing: -0.02em; color: #F4F3F0; text-decoration: none; padding: 6px 0">{{t.k4}}</a>
+<a href="#contacto" onClick="{{closeMenu}}" class="ag-mi" style="font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 6vw, 48px); letter-spacing: -0.02em; color: #F4F3F0; text-decoration: none; padding: 6px 0">{{t.k6}}</a>
+</nav>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 24px clamp(24px, 8vw, 120px) 40px; border-top: 1px solid rgba(244,243,240,0.18)">
+<button type="button" onClick="{{toggleLang}}" aria-label="{{t.langAria}}" style="min-height: 44px; padding: 0 16px; border: 1px solid rgba(244,243,240,0.5); border-radius: 999px; background: transparent; color: #F4F3F0; font: inherit; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer">ES | EN</button>
+<a href="https://www.instagram.com/andreygalarza.studio/" target="_blank" rel="noopener" style="color: #F4F3F0; font-size: 15px">@andreygalarza.studio</a>
+<a href="mailto:andrey.galarza.arq@gmail.com" style="color: #F4F3F0; font-size: 15px">andrey.galarza.arq@gmail.com</a>
+</div>
+</div>
+</sc-if>
 
 <section id="inicio" style="max-width: 1440px; margin: 0 auto; padding: 32px 32px 112px; display: flex; flex-direction: column; align-items: center; gap: 64px">
 <div style="width: 100%; overflow: hidden">
