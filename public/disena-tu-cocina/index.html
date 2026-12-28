@@ -59,12 +59,14 @@ nav.bar div{max-width:1000px;margin:0 auto;padding:12px 16px;display:flex;justif
 .std{font-size:13px;color:var(--ink);background:#fff;border-left:3px solid var(--gold);padding:12px 14px;border-radius:6px;margin-top:18px}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 @media (max-width:520px){h1{font-size:32px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.lbl{font-size:14px}.sum .row{grid-template-columns:1fr}}
-@media print{nav.bar,header .badge,.actions{display:none}body{background:#fff}}
+.acceso{font-size:13px;color:var(--muted);text-decoration:none;padding:12px 4px}
+@media print{nav.bar,.acceso,header .badge,.actions{display:none}body{background:#fff}}
 </style>
 </head>
 <body>
 <header>
   <a href="/" style="text-decoration:none"><div class="brand">Andrey Galarza<small>Arquitectura e interiorismo</small></div></a>
+  <a class="acceso" id="acceso" href="https://script.google.com/macros/s/AKfycbyKXcildiLmaspQfWuLpkSoRekd4ki2-2_c6rMO1qaH5CozFKXoAbrVceY3ahZv01U1/exec" target="_blank" rel="nofollow noopener">Acceso</a>
 </header>
 <main>
   <label class="proy">Nombre del proyecto<input id="f_proy" placeholder="Ej.: Cocina Familia Pérez" autocomplete="off"></label>
@@ -588,6 +590,11 @@ document.addEventListener('click',e=>{
   const y=window.scrollY;render();window.scrollTo(0,y);
 });
 document.addEventListener('input',e=>{if(e.target.dataset.t)ans[e.target.dataset.t]=e.target.value;});
+// Acceso del estudio: abre precio y contrato (solo con la cuenta de Andrey) con la forma y el mesón ya elegidos.
+$('#acceso').addEventListener('click',e=>{
+  const p=new URLSearchParams();['forma','extra'].forEach(k=>{if(ans[k])p.set(k,ans[k]);});
+  const a=e.currentTarget;a.href=a.href.split('?')[0]+(p.toString()?'?'+p:'');
+});
 $('#next').onclick=()=>{if(step<STEPS.length-1){step++;render();}};
 $('#back').onclick=()=>{if(step>0){step--;render();}};
 
